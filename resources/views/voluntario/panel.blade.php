@@ -26,6 +26,16 @@
             </div>
         </div>
         <hr class="my-4">
+        <h4 class="fw-bold mb-3">Notificaciones de postulaciones</h4>
+        @forelse($notifications as $notification)
+            <div class="alert {{ ($notification->data['estado'] ?? '') === 'aceptado' ? 'alert-success' : 'alert-secondary' }} mb-2">
+                <div class="fw-semibold">{{ $notification->data['mensaje'] ?? 'Hay una actualización en tu postulación.' }}</div>
+                <small class="text-muted">{{ $notification->created_at->format('d/m/Y H:i') }}</small>
+            </div>
+        @empty
+            <p class="text-muted">Todavía no tienes notificaciones de postulaciones.</p>
+        @endforelse
+        <hr class="my-4">
         <h4 class="fw-bold mb-3">Tus Postulaciones y Favoritos</h4>
         <p class="text-muted">Aún no te has postulado a ninguna oportunidad. Explora las causas disponibles en Cusco.</p>
         <a href="{{ route('oportunidades.index') }}" class="btn btn-success fw-bold py-2 px-4 rounded-3" style="background-color: #8cc63f; border: none; color: #000;">Explorar Oportunidades &rarr;</a>

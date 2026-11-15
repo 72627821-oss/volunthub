@@ -54,6 +54,18 @@ In order to ensure that the Laravel community is welcoming to all, please review
 
 If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
 
+## Panel de administración
+
+Ejecuta `php artisan migrate` para agregar el estado de aprobación de organizaciones. Para habilitar una cuenta de confianza como administradora, abre `php artisan tinker` y asigna su correo:
+
+```php
+\App\Models\User::where('email', 'admin@ejemplo.com')->firstOrFail()->update(['role' => 'admin']);
+```
+
+Al iniciar sesión con esa cuenta, el panel permite revisar usuarios y organizaciones, aprobar nuevas organizaciones y eliminar cuentas. Las organizaciones nuevas no pueden publicar oportunidades hasta ser aprobadas.
+
+Las organizaciones pueden adjuntar una imagen JPG, PNG o WEBP (máximo 2 MB) al publicar una convocatoria. Ejecuta `php artisan storage:link` para habilitar la visualización de archivos guardados en el disco público. Los cambios de estado de las postulaciones se notifican al voluntario en su panel y por correo; para entregar correos reales, configura las variables SMTP `MAIL_*` en `.env`.
+
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).

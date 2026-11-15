@@ -61,17 +61,18 @@
             <div class="card card-detail">
                 <div style="height: 380px; overflow: hidden; position: relative;">
                     <span class="badge bg-white text-dark position-absolute top-0 start-0 m-4 px-3 py-2 rounded-pill fw-bold shadow-sm" style="z-index: 5;">
-                        {{ $oportunidad->categoria }}
+                        {{ $oportunidad->categoria?->nombre ?? 'Voluntariado' }}
                     </span>
-                    <img src="{{ asset('img/' . ($oportunidad->imagen ?? 'bosques.jpg')) }}" alt="{{ $oportunidad->titulo }}" class="w-100 h-100 object-fit-cover" onerror="this.src='https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=800'">
+                    <img src="{{ $oportunidad->imagen ? \Illuminate\Support\Facades\Storage::disk('public')->url($oportunidad->imagen) : asset('img/bosques.jpg') }}" alt="{{ $oportunidad->titulo }}" class="w-100 h-100 object-fit-cover" onerror="this.src='{{ asset('img/bosques.jpg') }}'">
                 </div>
                 
                 <div class="p-4 p-md-5">
-                    <span class="text-uppercase fw-bold text-muted small">{{ $oportunidad->organizacion }}</span>
+                    <span class="text-uppercase fw-bold text-muted small">{{ $oportunidad->organizacion?->nombre ?? 'Organización' }}</span>
                     <h1 class="display-5 fw-extrabold text-dark mt-1 mb-4">{{ $oportunidad->titulo }}</h1>
                     
                     <div class="d-flex flex-wrap gap-4 text-muted mb-4 pb-3 border-bottom fs-5">
                         <div>📅 <strong>Fecha:</strong> {{ $oportunidad->fecha }}</div>
+                        <div>🕒 <strong>Horario:</strong> {{ \Illuminate\Support\Str::substr($oportunidad->hora_inicio, 0, 5) }} - {{ \Illuminate\Support\Str::substr($oportunidad->hora_fin, 0, 5) }}</div>
                         <div>📍 <strong>Ubicación:</strong> {{ $oportunidad->ubicacion }}</div>
                     </div>
                     

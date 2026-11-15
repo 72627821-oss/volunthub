@@ -172,10 +172,10 @@
                     <div class="col-md-4">
                         <div class="card-opportunity" onclick="location.href='{{ route('oportunidades.show', $itemId) }}'">
                             <div class="position-relative">
-                                <img src="{{ asset('img/' . ($item->imagen ?? 'bosques.jpg')) }}" alt="{{ $item->titulo }}" class="card-img-header" onerror="this.src='https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=500'">
+                                <img src="{{ $item->imagen ? \Illuminate\Support\Facades\Storage::disk('public')->url($item->imagen) : asset('img/bosques.jpg') }}" alt="{{ $item->titulo }}" class="card-img-header" onerror="this.src='{{ asset('img/bosques.jpg') }}'">
                                 <div class="position-absolute top-0 start-0 end-0 p-3 d-flex justify-content-between align-items-center">
-                                    <span class="badge bg-white text-dark rounded-pill px-3 py-2 fw-normal shadow-sm">{{ $item->categoria }}</span>
-                                    <button type="button" class="like-heart-btn @auth {{ auth()->user()->favoritos->contains($item->id) ? 'active' : '' }} @endauth" onclick="toggleHeart(event, {{ $item->id }}, this)">
+                                    <span class="badge bg-white text-dark rounded-pill px-3 py-2 fw-normal shadow-sm">{{ $item->categoria?->nombre ?? 'Voluntariado' }}</span>
+                                    <button type="button" class="like-heart-btn @auth {{ auth()->user()->favoritos->contains($itemId) ? 'active' : '' }} @endauth" onclick="toggleHeart(event, {{ $itemId }}, this)">
                                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2">
                                             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
                                         </svg>
@@ -183,9 +183,10 @@
                                 </div>
                             </div>
                             <div class="p-4 d-flex flex-column flex-grow-1">
-                                <span class="text-uppercase text-muted fw-bold extra-small" style="font-size: 0.75rem;">{{ $item->organizacion }}</span>
+                                <span class="text-uppercase text-muted fw-bold extra-small" style="font-size: 0.75rem;">{{ $item->organizacion?->nombre ?? 'Organización' }}</span>
                                 <h4 class="fw-bold text-dark my-2 fs-5">{{ $item->titulo }}</h4>
                                 <p class="text-muted small mb-1">📅 {{ $item->fecha }}</p>
+                                <p class="text-muted small mb-1">🕒 {{ \Illuminate\Support\Str::substr($item->hora_inicio, 0, 5) }} - {{ \Illuminate\Support\Str::substr($item->hora_fin, 0, 5) }}</p>
                                 <p class="text-muted small mb-4">📍 {{ $item->ubicacion }}</p>
                                 
                                 <div class="mt-auto">

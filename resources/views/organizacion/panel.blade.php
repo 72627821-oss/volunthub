@@ -61,9 +61,9 @@
                 <div class="border rounded-4 p-4 mb-4 bg-light">
                     <div class="d-flex justify-content-between align-items-start mb-3">
                         <div>
-                            <span class="badge bg-success text-white mb-1">{{ $convocatoria->categoria }}</span>
+                            <span class="badge bg-success text-white mb-1">{{ $convocatoria->categoria?->nombre ?? 'Voluntariado' }}</span>
                             <h5 class="fw-bold m-0">{{ $convocatoria->titulo }}</h5>
-                            <small class="text-muted">📍 Ubicación: {{ $convocatoria->ubicacion }} | 📅 Fecha: {{ $convocatoria->fecha }}</small>
+                            <small class="text-muted">📍 Ubicación: {{ $convocatoria->ubicacion }} | 📅 Fecha: {{ $convocatoria->fecha }} | 🕒 {{ \Illuminate\Support\Str::substr($convocatoria->hora_inicio, 0, 5) }} - {{ \Illuminate\Support\Str::substr($convocatoria->hora_fin, 0, 5) }}</small>
                         </div>
                         @if($idConvocatoria)
                             <a href="{{ route('oportunidades.show', $idConvocatoria) }}" class="btn btn-sm btn-outline-dark">Ver causa en la web</a>

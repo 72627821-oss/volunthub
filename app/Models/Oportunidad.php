@@ -31,4 +31,14 @@ class Oportunidad extends Model
     {
         return $this->hasMany(Postulacion::class, 'oportunidad_id');
     }
+
+    public function categoria()
+    {
+        return $this->belongsTo(Categoria::class, 'id_categoria', 'id_categoria');
+    }
+
+    public function organizacion()
+    {
+        return $this->belongsTo(Organizacion::class, 'id_organizacion', 'id_organizacion');
+    }
 }

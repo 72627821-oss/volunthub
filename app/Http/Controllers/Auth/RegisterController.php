@@ -35,6 +35,7 @@ class RegisterController extends Controller
             'role' => $request->role,
             'nombre_organizacion' => $request->role === 'organizacion' ? $request->nombre_organizacion : null,
             'descripcion_organizacion' => $request->role === 'organizacion' ? $request->descripcion_organizacion : null,
+            'organizacion_aprobada' => false,
             'telefono' => $request->telefono,
         ]);
 
