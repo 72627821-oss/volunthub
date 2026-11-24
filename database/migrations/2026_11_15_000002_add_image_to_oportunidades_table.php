@@ -8,15 +8,19 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('oportunidades', function (Blueprint $table) {
-            $table->string('imagen')->nullable()->after('cupos');
-        });
+        if (
+            Schema::hasTable('oportunidades')
+            && !Schema::hasColumn('oportunidades', 'imagen')
+        ) {
+            Schema::table('oportunidades', function (Blueprint $table) {
+                $table->string('imagen')->nullable();
+            });
+        }
     }
 
     public function down(): void
     {
-        Schema::table('oportunidades', function (Blueprint $table) {
-            $table->dropColumn('imagen');
-        });
+        // Se conserva la columna para evitar
+        // perder las rutas de imágenes existentes.
     }
 };

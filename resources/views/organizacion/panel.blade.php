@@ -2,143 +2,729 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panel Organización | VoluntHub</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Panel de Organización | VoluntHub</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
     <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8faf7; color: #1a2b27; }
-        .card-custom { border-radius: 20px; border: none; background: #fff; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
-        .btn-green-main { background-color: #8cc63f; color: #000; font-weight: 700; border-radius: 10px; border: none; padding: 0.75rem 1.25rem; text-decoration: none; display: inline-block; }
-        .btn-green-main:hover { background-color: #7bb532; color: #000; }
+        body {
+            background: #f3f7f4;
+            font-family: Arial, sans-serif;
+            color: #26372e;
+        }
+
+        .sidebar {
+            background: #14532d;
+            color: white;
+            min-height: 100vh;
+            padding: 25px 18px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+            padding: 12px;
+            margin-bottom: 5px;
+        }
+
+        .sidebar a:hover {
+            background: #166534;
+        }
+
+        .main-content {
+            padding: 35px;
+        }
+
+        .welcome {
+            background: linear-gradient(125deg, #14532d, #16a34a);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+        }
+
+        .stat-card,
+        .content-card {
+            background: white;
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.05);
+        }
+
+        .stat-number {
+            color: #15803d;
+            font-weight: bold;
+            font-size: 30px;
+        }
+
+        .quick-link {
+            display: block;
+            color: #14532d;
+            text-decoration: none;
+            border: 1px solid #ccebd5;
+            background: #f0fdf4;
+            border-radius: 13px;
+            padding: 20px;
+            height: 100%;
+        }
+
+        .quick-link:hover {
+            background: #dcfce7;
+        }
+
+        .convocatoria {
+            background: white;
+            border: 1px solid #e1e8e3;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .table th {
+            background: #ecfdf5;
+        }
+
+        @media(max-width:767px) {
+            .sidebar {
+                min-height: auto;
+            }
+
+            .main-content {
+                padding: 18px;
+            }
+        }
     </style>
 </head>
-<body class="p-4 p-md-5">
-    <div class="container" style="max-width: 1000px;">
-        
-        <!-- Perfil de la Organización -->
-        <div class="card card-custom p-4 p-md-5 mb-4">
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
-                <div>
-                    <span class="badge bg-dark text-white px-3 py-2 rounded-pill mb-2">Panel Institucional de Organización</span>
-                    <h2 class="fw-bold m-0">🏛️ {{ auth()->user()->nombre_organizacion ?? auth()->user()->name }}</h2>
-                    <p class="text-muted mb-0 mt-1">Responsable: {{ auth()->user()->name }} | 📧 {{ auth()->user()->email }} | 📞 {{ auth()->user()->telefono ?? 'Sin teléfono' }}</p>
+
+<body>
+
+<div class="container-fluid">
+    <div class="row">
+
+        <aside class="col-md-3 col-lg-2 sidebar">
+
+            <h3 class="fw-bold mb-4">
+                VoluntHub
+            </h3>
+
+            <p class="small text-white-50">
+                PANEL DE ORGANIZACIÓN
+            </p>
+
+            <nav>
+                <a href="#inicio">Dashboard</a>
+                <a href="#convocatorias">Mis convocatorias</a>
+                <a href="#postulantes">Postulantes</a>
+
+                <hr>
+
+                <a href="{{ route('oportunidades.create') }}">
+                    Publicar oportunidad
+                </a>
+
+                <a href="{{ route('organizacion.asistencia') }}">
+                    Asistencia y certificados
+                </a>
+
+                <a href="{{ route('calendario.index') }}">
+                    Calendario
+                </a>
+
+                <a href="{{ route('mapa.index') }}">
+                    Ubicaciones
+                </a>
+
+                <a href="{{ route('impacto.index') }}">
+                    Impacto social
+                </a>
+
+                <a href="{{ route('home') }}">
+                    Página principal
+                </a>
+            </nav>
+
+            <hr>
+
+            <form method="POST"
+                  action="{{ route('logout') }}">
+                @csrf
+
+                <button class="btn btn-light w-100">
+                    Cerrar sesión
+                </button>
+            </form>
+
+        </aside>
+
+        <main class="col-md-9 col-lg-10 main-content">
+
+            <section id="inicio">
+
+                <div class="welcome mb-4">
+
+                    <h2 class="fw-bold">
+                        {{ auth()->user()->nombre_organizacion ?: auth()->user()->name }}
+                    </h2>
+
+                    <p>
+                        Administra tus convocatorias,
+                        voluntarios y actividades de impacto social.
+                    </p>
+
+                    <a href="{{ route('oportunidades.create') }}"
+                       class="btn btn-light">
+                        + Publicar oportunidad
+                    </a>
+
                 </div>
-                <div>
-                    <a href="{{ route('home') }}" class="btn btn-outline-secondary me-2">Ir al Inicio</a>
-                    <form action="{{ route('logout') }}" method="POST" class="d-inline">
-                        @csrf
-                        <button type="submit" class="btn btn-outline-danger">Cerrar Sesión</button>
-                    </form>
-                </div>
-            </div>
-        </div>
 
-        @if(session('success'))
-            <div class="alert alert-success rounded-3 mb-4">{{ session('success') }}</div>
-        @endif
-
-        <!-- Módulo de Convocatorias y Postulados -->
-        <div class="card card-custom p-4 p-md-5">
-            <div class="d-flex justify-content-between align-items-center mb-4">
-                <h4 class="fw-bold m-0">Tus Convocatorias Publicadas</h4>
-                <a href="{{ route('oportunidades.create') }}" class="btn-green-main">+ Publicar Nueva Oportunidad</a>
-            </div>
-
-            @php
-                if (\Illuminate\Support\Facades\Schema::hasColumn('oportunidades', 'user_id')) {
-                    $misConvocatorias = \App\Models\Oportunidad::where('user_id', auth()->id())->latest()->get();
-                } else {
-                    $misConvocatorias = \App\Models\Oportunidad::latest()->get();
-                }
-            @endphp
-
-            @forelse($misConvocatorias as $convocatoria)
-                @php
-                    // Obtención ultra segura del ID (soporta id, id_oportunidad o la clave primaria Eloquent)
-                    $idConvocatoria = $convocatoria->id ?? $convocatoria->id_oportunidad ?? $convocatoria->getKey();
-                @endphp
-                <div class="border rounded-4 p-4 mb-4 bg-light">
-                    <div class="d-flex justify-content-between align-items-start mb-3">
-                        <div>
-                            <span class="badge bg-success text-white mb-1">{{ $convocatoria->categoria?->nombre ?? 'Voluntariado' }}</span>
-                            <h5 class="fw-bold m-0">{{ $convocatoria->titulo }}</h5>
-                            <small class="text-muted">📍 Ubicación: {{ $convocatoria->ubicacion }} | 📅 Fecha: {{ $convocatoria->fecha }} | 🕒 {{ \Illuminate\Support\Str::substr($convocatoria->hora_inicio, 0, 5) }} - {{ \Illuminate\Support\Str::substr($convocatoria->hora_fin, 0, 5) }}</small>
-                        </div>
-                        @if($idConvocatoria)
-                            <a href="{{ route('oportunidades.show', $idConvocatoria) }}" class="btn btn-sm btn-outline-dark">Ver causa en la web</a>
-                        @endif
+                @if(session('success'))
+                    <div class="alert alert-success">
+                        {{ session('success') }}
                     </div>
+                @endif
+
+                @if(session('error'))
+                    <div class="alert alert-danger">
+                        {{ session('error') }}
+                    </div>
+                @endif
+
+                @if($errors->any())
+                    <div class="alert alert-danger">
+                        <ul class="mb-0">
+                            @foreach($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
+                <h4 class="fw-bold mb-3">
+                    Estadísticas de mi organización
+                </h4>
+
+                <div class="row g-3 mb-5">
 
                     @php
-    $postulaciones = collect();
-    try {
-        if (\Illuminate\Support\Facades\Schema::hasTable('postulaciones') && isset($convocatoria->postulaciones)) {
-            $postulaciones = $convocatoria->postulaciones;
-        }
-    } catch (\Exception $e) {
-        $postulaciones = collect();
-    }
-@endphp
+                        $tarjetas = [
+                            ['Oportunidades', $estadisticas['oportunidades']],
+                            ['Disponibles', $estadisticas['disponibles']],
+                            ['Postulaciones', $estadisticas['postulaciones']],
+                            ['Pendientes', $estadisticas['pendientes']],
+                            ['Aceptadas', $estadisticas['aceptadas']],
+                        ];
+                    @endphp
 
-<h6 class="fw-bold mt-4 mb-3">🙋‍♂️ Personas Postuladas ({{ $postulaciones->count() }})</h6>
+                    @foreach($tarjetas as $tarjeta)
+                        <div class="col-6 col-xl">
+                            <div class="card stat-card h-100">
+                                <div class="card-body p-4">
 
-@if($postulaciones->count() > 0)
-                        <div class="table-responsive">
-                            <table class="table table-bordered bg-white align-middle">
-                                <thead class="table-secondary">
-                                    <tr>
-                                        <th>Voluntario</th>
-                                        <th>Contacto</th>
-                                        <th>Estado</th>
-                                        <th>Evaluación</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @foreach($convocatoria->postulaciones as $postu)
+                                    <p class="text-muted small">
+                                        {{ $tarjeta[0] }}
+                                    </p>
+
+                                    <div class="stat-number">
+                                        {{ $tarjeta[1] }}
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+
+                </div>
+
+                <h4 class="fw-bold mb-3">
+                    Herramientas de mi organización
+                </h4>
+
+                <div class="row g-3 mb-5">
+
+                    <div class="col-md-6 col-xl-3">
+                        <a href="{{ route('oportunidades.create') }}"
+                           class="quick-link">
+                            <strong>Publicar oportunidad</strong>
+                            <p class="small mb-0 mt-2">
+                                Crea una actividad y establece
+                                lugar, fecha y cupos.
+                            </p>
+                        </a>
+                    </div>
+
+                    <div class="col-md-6 col-xl-3">
+                        <a href="{{ route('organizacion.asistencia') }}"
+                           class="quick-link">
+                            <strong>Asistencia y certificados</strong>
+                            <p class="small mb-0 mt-2">
+                                Valida horas y emite certificados
+                                a tus voluntarios.
+                            </p>
+                        </a>
+                    </div>
+
+                    <div class="col-md-6 col-xl-3">
+                        <a href="{{ route('calendario.index') }}"
+                           class="quick-link">
+                            <strong>Calendario</strong>
+                            <p class="small mb-0 mt-2">
+                                Consulta las próximas actividades
+                                de voluntariado.
+                            </p>
+                        </a>
+                    </div>
+
+                    <div class="col-md-6 col-xl-3">
+                        <a href="{{ route('impacto.index') }}"
+                           class="quick-link">
+                            <strong>Impacto social</strong>
+                            <p class="small mb-0 mt-2">
+                                Consulta horas y participaciones
+                                verificadas en VoluntHub.
+                            </p>
+                        </a>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section id="convocatorias">
+
+                <h4 class="fw-bold mb-3">
+                    Gestión de convocatorias
+                </h4>
+
+                <div class="card content-card mb-4">
+                    <div class="card-body p-4">
+
+                        <form method="GET"
+                              action="{{ route('organizacion.panel') }}"
+                              class="row g-2">
+
+                            <div class="col-md-7">
+                                <input type="text"
+                                       name="buscar"
+                                       class="form-control"
+                                       value="{{ $buscar }}"
+                                       placeholder="Buscar por título o ubicación">
+                            </div>
+
+                            <div class="col-md-3">
+                                <select name="estado"
+                                        class="form-select">
+
+                                    <option value="todas"
+                                        @selected($estado === 'todas')>
+                                        Todas
+                                    </option>
+
+                                    <option value="disponible"
+                                        @selected($estado === 'disponible')>
+                                        Disponibles
+                                    </option>
+
+                                    <option value="cerrada"
+                                        @selected($estado === 'cerrada')>
+                                        Cerradas
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-2">
+                                <button class="btn btn-success w-100">
+                                    Buscar
+                                </button>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+
+                @forelse($convocatorias as $convocatoria)
+
+                    @php
+                        $aceptados = $convocatoria->postulaciones
+                            ->where('estado', 'aceptado')
+                            ->count();
+
+                        $pendientes = $convocatoria->postulaciones
+                            ->where('estado', 'pendiente')
+                            ->count();
+
+                        $cuposLibres = max(
+                            0,
+                            $convocatoria->cupos - $aceptados
+                        );
+                    @endphp
+
+                    <article class="convocatoria">
+
+                        <div class="d-flex flex-wrap
+                                    justify-content-between
+                                    gap-3 mb-3">
+
+                            <div>
+                                <span class="badge bg-success mb-2">
+                                    {{ $convocatoria->categoria?->nombre ?? 'Voluntariado' }}
+                                </span>
+
+                                <h4 class="fw-bold">
+                                    {{ $convocatoria->titulo }}
+                                </h4>
+
+                                <p class="text-muted mb-1">
+                                    {{ $convocatoria->ubicacion }}
+                                </p>
+
+                                <p class="text-muted mb-1">
+                                    Fecha: {{ $convocatoria->fecha }}
+                                </p>
+
+                                <p class="text-muted mb-2">
+                                    Cupos:
+                                    {{ $aceptados }}/{{ $convocatoria->cupos }}
+                                </p>
+
+                                <span class="badge
+                                    {{ $convocatoria->estado === 'disponible' ? 'bg-success' : 'bg-secondary' }}">
+                                    {{ ucfirst($convocatoria->estado) }}
+                                </span>
+                            </div>
+
+                            <div class="d-flex flex-column gap-2">
+
+                                <a href="{{ route('oportunidades.show', $convocatoria->getKey()) }}"
+                                   class="btn btn-outline-success btn-sm">
+                                    Ver publicación
+                                </a>
+
+                                @if($convocatoria->ubicacion)
+                                    <a href="https://www.google.com/maps/search/?api=1&query={{ urlencode($convocatoria->ubicacion) }}"
+                                       target="_blank"
+                                       rel="noopener noreferrer"
+                                       class="btn btn-outline-primary btn-sm">
+                                        Google Maps
+                                    </a>
+                                @endif
+
+                                <form method="POST"
+                                      action="{{ route('organizacion.oportunidades.estado', $convocatoria->getKey()) }}">
+
+                                    @csrf
+                                    @method('PATCH')
+
+                                    <input type="hidden"
+                                           name="estado"
+                                           value="{{ $convocatoria->estado === 'disponible' ? 'cerrada' : 'disponible' }}">
+
+                                    <button class="btn btn-warning btn-sm w-100">
+                                        {{ $convocatoria->estado === 'disponible' ? 'Cerrar' : 'Reabrir' }}
+                                    </button>
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-4">
+                                <div class="bg-light rounded p-3">
+                                    <small>Cupos libres</small>
+                                    <h5 class="mb-0">
+                                        {{ $cuposLibres }}
+                                    </h5>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="bg-light rounded p-3">
+                                    <small>Aceptados</small>
+                                    <h5 class="mb-0">
+                                        {{ $aceptados }}
+                                    </h5>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="bg-light rounded p-3">
+                                    <small>Pendientes</small>
+                                    <h5 class="mb-0">
+                                        {{ $pendientes }}
+                                    </h5>
+                                </div>
+                            </div>
+                        </div>
+
+                        <details class="mb-4">
+
+                            <summary class="btn btn-outline-dark">
+                                Editar oportunidad
+                            </summary>
+
+                            <form method="POST"
+                                  action="{{ route('organizacion.oportunidades.actualizar', $convocatoria->getKey()) }}"
+                                  class="border rounded p-3 mt-3">
+
+                                @csrf
+                                @method('PUT')
+
+                                <div class="row g-3">
+
+                                    <div class="col-md-8">
+                                        <label class="form-label">
+                                            Título
+                                        </label>
+
+                                        <input type="text"
+                                               name="titulo"
+                                               class="form-control"
+                                               maxlength="150"
+                                               value="{{ $convocatoria->titulo }}"
+                                               required>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <label class="form-label">
+                                            Cupos
+                                        </label>
+
+                                        <input type="number"
+                                               name="cupos"
+                                               class="form-control"
+                                               min="1"
+                                               value="{{ $convocatoria->cupos }}"
+                                               required>
+                                    </div>
+
+                                    <div class="col-12">
+                                        <label class="form-label">
+                                            Descripción
+                                        </label>
+
+                                        <textarea name="descripcion"
+                                                  rows="3"
+                                                  class="form-control"
+                                                  required>{{ $convocatoria->descripcion }}</textarea>
+                                    </div>
+
+                                    <div class="col-12">
+                                        <label class="form-label">
+                                            Ubicación
+                                        </label>
+
+                                        <input type="text"
+                                               name="ubicacion"
+                                               class="form-control"
+                                               value="{{ $convocatoria->ubicacion }}"
+                                               required>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <label class="form-label">
+                                            Fecha
+                                        </label>
+
+                                        <input type="date"
+                                               name="fecha"
+                                               class="form-control"
+                                               value="{{ $convocatoria->fecha }}"
+                                               required>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <label class="form-label">
+                                            Hora de inicio
+                                        </label>
+
+                                        <input type="time"
+                                               name="hora_inicio"
+                                               class="form-control"
+                                               value="{{ substr((string) $convocatoria->hora_inicio, 0, 5) }}"
+                                               required>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <label class="form-label">
+                                            Hora de fin
+                                        </label>
+
+                                        <input type="time"
+                                               name="hora_fin"
+                                               class="form-control"
+                                               value="{{ substr((string) $convocatoria->hora_fin, 0, 5) }}"
+                                               required>
+                                    </div>
+
+                                    <div class="col-12">
+                                        <button class="btn btn-success">
+                                            Guardar cambios
+                                        </button>
+                                    </div>
+
+                                </div>
+                            </form>
+
+                        </details>
+
+                        <div id="postulantes">
+
+                            <h5 class="fw-bold mb-3">
+                                Postulantes
+                            </h5>
+
+                            <div class="table-responsive">
+
+                                <table class="table table-hover align-middle">
+                                    <thead>
                                         <tr>
-                                            <td><strong>{{ $postu->voluntario ? $postu->voluntario->name : 'Voluntario' }}</strong></td>
+                                            <th>Voluntario</th>
+                                            <th>Contacto</th>
+                                            <th>Estado</th>
+                                            <th>Acciones</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+                                    @forelse($convocatoria->postulaciones as $postulacion)
+
+                                        @php
+                                            $color = match($postulacion->estado) {
+                                                'aceptado' => 'success',
+                                                'rechazado' => 'danger',
+                                                default => 'warning'
+                                            };
+                                        @endphp
+
+                                        <tr>
                                             <td>
-                                                📧 {{ $postu->voluntario ? $postu->voluntario->email : '-' }}<br>
-                                                📞 {{ ($postu->voluntario && $postu->voluntario->telefono) ? $postu->voluntario->telefono : 'Sin teléfono' }}
+                                                {{ $postulacion->voluntario?->name ?? 'No disponible' }}
                                             </td>
+
                                             <td>
-                                                @if($postu->estado === 'aceptado')
-                                                    <span class="badge bg-success">Aceptado</span>
-                                                @elseif($postu->estado === 'rechazado')
-                                                    <span class="badge bg-danger">Rechazado</span>
-                                                @else
-                                                    <span class="badge bg-warning text-dark">Pendiente</span>
-                                                @endif
+                                                {{ $postulacion->voluntario?->email ?? '-' }}
+
+                                                <div class="small text-muted">
+                                                    {{ $postulacion->voluntario?->telefono ?? '' }}
+                                                </div>
                                             </td>
+
                                             <td>
-                                                <form action="{{ route('postulaciones.estado', $postu->id ?? $postu->id_postulacion) }}" method="POST" class="d-inline">
-                                                    @csrf
-                                                    <input type="hidden" name="estado" value="aceptado">
-                                                    <button type="submit" class="btn btn-sm btn-success me-1">Aceptar</button>
-                                                </form>
-                                                <form action="{{ route('postulaciones.estado', $postu->id ?? $postu->id_postulacion) }}" method="POST" class="d-inline">
-                                                    @csrf
-                                                    <input type="hidden" name="estado" value="rechazado">
-                                                    <button type="submit" class="btn btn-sm btn-outline-danger">Rechazar</button>
-                                                </form>
+                                                <span class="badge bg-{{ $color }}">
+                                                    {{ ucfirst($postulacion->estado) }}
+                                                </span>
+                                            </td>
+
+                                            <td>
+                                                <div class="d-flex flex-wrap gap-2">
+
+                                                    @if(
+                                                        $postulacion->estado !== 'aceptado'
+                                                        && !$postulacion->certificado_codigo
+                                                    )
+
+                                                        <form method="POST"
+                                                              action="{{ route('organizacion.postulaciones.decidir', $postulacion->getKey()) }}">
+
+                                                            @csrf
+                                                            @method('PATCH')
+
+                                                            <input type="hidden"
+                                                                   name="estado"
+                                                                   value="aceptado">
+
+                                                            <button class="btn btn-success btn-sm"
+                                                                    @disabled($cuposLibres <= 0 || $convocatoria->estado !== 'disponible')>
+                                                                Aceptar
+                                                            </button>
+                                                        </form>
+
+                                                    @endif
+
+                                                    @if(
+                                                        $postulacion->estado !== 'rechazado'
+                                                        && !$postulacion->certificado_codigo
+                                                    )
+
+                                                        <form method="POST"
+                                                              action="{{ route('organizacion.postulaciones.decidir', $postulacion->getKey()) }}">
+
+                                                            @csrf
+                                                            @method('PATCH')
+
+                                                            <input type="hidden"
+                                                                   name="estado"
+                                                                   value="rechazado">
+
+                                                            <button class="btn btn-outline-danger btn-sm">
+                                                                Rechazar
+                                                            </button>
+                                                        </form>
+
+                                                    @endif
+
+                                                    @if($postulacion->certificado_codigo)
+
+                                                        <a href="{{ route('certificados.mostrar', $postulacion->getKey()) }}"
+                                                           class="btn btn-outline-success btn-sm">
+                                                            Certificado
+                                                        </a>
+
+                                                    @endif
+
+                                                </div>
                                             </td>
                                         </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
+
+                                    @empty
+
+                                        <tr>
+                                            <td colspan="4"
+                                                class="text-center text-muted py-4">
+                                                No hay postulantes registrados.
+                                            </td>
+                                        </tr>
+
+                                    @endforelse
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                            <a href="{{ route('organizacion.asistencia') }}"
+                               class="btn btn-outline-success mt-2">
+                                Gestionar asistencia y certificados
+                            </a>
+
                         </div>
-                    @else
-                        <p class="text-muted small m-0">Aún no se han postulado voluntarios a esta convocatoria.</p>
-                    @endif
-                </div>
-            @empty
-                <div class="p-5 bg-light rounded-4 text-center">
-                    <p class="text-muted fs-5 mb-3">Todavía no has publicado ninguna convocatoria de voluntariado.</p>
-                    <a href="{{ route('oportunidades.create') }}" class="btn-green-main px-4 py-3">+ Crear tu primera convocatoria</a>
-                </div>
-            @endforelse
-        </div>
+
+                    </article>
+
+                @empty
+
+                    <div class="alert alert-light border">
+                        No se encontraron convocatorias.
+                    </div>
+
+                @endforelse
+
+                {{ $convocatorias->links('pagination::bootstrap-5') }}
+
+            </section>
+
+            <footer class="text-center text-muted small py-4">
+                VoluntHub — Gestión de Organizaciones
+            </footer>
+
+        </main>
     </div>
+</div>
+
 </body>
 </html>

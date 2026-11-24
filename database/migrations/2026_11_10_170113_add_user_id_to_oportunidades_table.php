@@ -8,16 +8,30 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('oportunidades', function (Blueprint $table) {
-            $table->foreignId('user_id')->nullable()->after('id')->constrained('users')->onDelete('cascade');
-        });
+        if (!Schema::hasTable('oportunidades')) {
+            return;
+        }
+
+        if (
+            !Schema::hasColumn(
+                'oportunidades',
+                'user_id'
+            )
+        ) {
+            Schema::table(
+                'oportunidades',
+                function (Blueprint $table) {
+                    $table->foreignId('user_id')
+                        ->nullable()
+                        ->constrained('users')
+                        ->restrictOnDelete();
+                }
+            );
+        }
     }
 
     public function down(): void
     {
-        Schema::table('oportunidades', function (Blueprint $table) {
-            $table->dropForeign(['user_id']);
-            $table->dropColumn('user_id');
-        });
+        // Conservamos la relación y los datos existentes.
     }
 };

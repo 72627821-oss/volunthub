@@ -3,7 +3,6 @@
 namespace App\Notifications;
 
 use Illuminate\Bus\Queueable;
-use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
 class PostulacionEstadoActualizado extends Notification
@@ -11,39 +10,42 @@ class PostulacionEstadoActualizado extends Notification
     use Queueable;
 
     public function __construct(
-        private readonly string $estado,
-        private readonly string $oportunidad
+        private string $estado,
+        private string $titulo
     ) {
     }
 
     public function via(object $notifiable): array
     {
-        return ['database', 'mail'];
+        return ['database'];
     }
 
-    public function toMail(object $notifiable): MailMessage
+    public function toDatabase(object $notifiable): array
     {
-        $aceptado = $this->estado === 'aceptado';
+        $mensaje = match ($this->estado) {
+            'aceptado' =>
+                'Tu postulación a "' . $this->titulo .
+                '" fue aceptada.',
 
-        return (new MailMessage)
-            ->subject('Actualización de tu postulación')
-            ->greeting('Hola, '.$notifiable->name)
-            ->line($aceptado
-                ? "Tu postulación a \"{$this->oportunidad}\" fue aceptada."
-                : "Tu postulación a \"{$this->oportunidad}\" no fue aceptada.")
-            ->line($aceptado
-                ? 'La organización espera contar contigo en esta actividad.'
-                : 'Gracias por tu interés. Puedes revisar otras oportunidades en VoluntHub.');
+            'rechazado' =>
+                'Tu postulación a "' . $this->titulo .
+                '" no fue aceptada.',
+
+            default =>
+                'Se actualizó tu postulación a "' .
+                $this->titulo . '".',
+        };
+
+        return [
+            'estado' => $this->estado,
+            'titulo' => $this->titulo,
+            'oportunidad' => $this->titulo,
+            'mensaje' => $mensaje,
+        ];
     }
 
     public function toArray(object $notifiable): array
     {
-        return [
-            'estado' => $this->estado,
-            'oportunidad' => $this->oportunidad,
-            'mensaje' => $this->estado === 'aceptado'
-                ? "Tu postulación a \"{$this->oportunidad}\" fue aceptada."
-                : "Tu postulación a \"{$this->oportunidad}\" no fue aceptada.",
-        ];
+        return $this->toDatabase($notifiable);
     }
 }

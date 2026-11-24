@@ -4,7 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Schema;
 
 class Oportunidad extends Model
 {
@@ -12,33 +11,68 @@ class Oportunidad extends Model
 
     protected $table = 'oportunidades';
 
-    // Se autoconfigura la clave primaria real de la tabla
-    public function __construct(array $attributes = [])
-    {
-        parent::__construct($attributes);
-        
-        if (Schema::hasColumn('oportunidades', 'id_oportunidad')) {
-            $this->primaryKey = 'id_oportunidad';
-        } else {
-            $this->primaryKey = 'id';
-        }
-    }
+    protected $primaryKey = 'id_oportunidad';
 
     protected $guarded = [];
 
-    // Relación con postulaciones
-    public function postulaciones()
-    {
-        return $this->hasMany(Postulacion::class, 'oportunidad_id');
-    }
-
     public function categoria()
     {
-        return $this->belongsTo(Categoria::class, 'id_categoria', 'id_categoria');
+        return $this->belongsTo(
+            Categoria::class,
+            'id_categoria',
+            'id_categoria'
+        );
     }
 
     public function organizacion()
     {
-        return $this->belongsTo(Organizacion::class, 'id_organizacion', 'id_organizacion');
+        return $this->belongsTo(
+            Organizacion::class,
+            'id_organizacion',
+            'id_organizacion'
+        );
+    }
+
+    public function postulaciones()
+    {
+        return $this->hasMany(
+            Postulacion::class,
+            'oportunidad_id',
+            'id_oportunidad'
+        );
+    }
+
+    public function voluntarios()
+    {
+        return $this->belongsToMany(
+            User::class,
+            'postulaciones',
+            'oportunidad_id',
+            'user_id',
+            'id_oportunidad',
+            'id'
+        )->withPivot([
+            'estado',
+            'mensaje'
+        ]);
+    }
+
+    public function favoritos()
+    {
+        return $this->belongsToMany(
+            User::class,
+            'favoritos',
+            'oportunidad_id',
+            'user_id',
+            'id_oportunidad',
+            'id'
+        );
+    }
+
+    public function scopeDisponibles($query)
+    {
+        return $query
+            ->where('estado', 'disponible')
+            ->whereDate('fecha', '>=', now()->toDateString());
     }
 }

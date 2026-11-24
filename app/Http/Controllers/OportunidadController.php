@@ -2,49 +2,101 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Oportunidad;
-use App\Models\Postulacion;
 use App\Models\Categoria;
 use App\Models\Organizacion;
+use App\Models\Oportunidad;
+use App\Models\Postulacion;
 use App\Notifications\PostulacionEstadoActualizado;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
+use Throwable;
 
 class OportunidadController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Oportunidad::with(['categoria', 'organizacion']);
+        $datos = $request->validate([
+            'search' => ['nullable', 'string', 'max:100'],
+        ]);
 
-        if ($request->has('search') && $request->search != '') {
-            $search = $request->search;
-            $query->where(function ($query) use ($search) {
-                $query->where('titulo', 'LIKE', "%{$search}%")
-                    ->orWhere('descripcion', 'LIKE', "%{$search}%")
-                    ->orWhere('ubicacion', 'LIKE', "%{$search}%")
-                    ->orWhereHas('categoria', function ($query) use ($search) {
-                        $query->where('nombre', 'LIKE', "%{$search}%");
+        $buscar = trim($datos['search'] ?? '');
+
+        $consulta = Oportunidad::query()
+            ->with([
+                'categoria',
+                'organizacion'
+            ]);
+
+        if ($buscar !== '') {
+            $consulta->where(function ($query) use ($buscar) {
+                $query->where('titulo', 'like', "%{$buscar}%")
+                    ->orWhere('descripcion', 'like', "%{$buscar}%")
+                    ->orWhere('ubicacion', 'like', "%{$buscar}%")
+                    ->orWhereHas('categoria', function ($categoria) use ($buscar) {
+                        $categoria->where(
+                            'nombre',
+                            'like',
+                            "%{$buscar}%"
+                        );
                     });
             });
         }
 
-        $oportunidades = $query->latest()->get();
+        $oportunidades = $consulta
+            ->latest()
+            ->paginate(9)
+            ->withQueryString();
 
-        return view('oportunidades.index', compact('oportunidades'));
+        $favoritosIds = [];
+
+        if (
+            auth()->check()
+            && auth()->user()->role === 'voluntario'
+        ) {
+            $favoritosIds = auth()->user()
+                ->favoritos()
+                ->pluck('oportunidades.id_oportunidad')
+                ->all();
+        }
+
+        return view('oportunidades.index', compact(
+            'oportunidades',
+            'buscar',
+            'favoritosIds'
+        ));
     }
 
     public function show($id)
     {
-        $oportunidad = Oportunidad::with(['categoria', 'organizacion'])->findOrFail($id);
+        $oportunidad = Oportunidad::with([
+            'categoria',
+            'organizacion'
+        ])->findOrFail($id);
+
         $yaPostulado = false;
 
-        if (auth()->check()) {
-            $yaPostulado = Postulacion::where('user_id', auth()->id())
-                ->where('oportunidad_id', $id)
+        if (
+            auth()->check()
+            && auth()->user()->role === 'voluntario'
+        ) {
+            $yaPostulado = Postulacion::where(
+                'user_id',
+                auth()->id()
+            )
+                ->where(
+                    'oportunidad_id',
+                    $oportunidad->getKey()
+                )
                 ->exists();
         }
 
-        return view('oportunidades.show', compact('oportunidad', 'yaPostulado'));
+        return view('oportunidades.show', compact(
+            'oportunidad',
+            'yaPostulado'
+        ));
     }
 
     public function create()
@@ -54,137 +106,260 @@ class OportunidadController extends Controller
         return view('organizacion.crear-oportunidad');
     }
 
-    public function store(Request $request)
-    {
+    public function store(
+        Request $request
+    ): RedirectResponse {
         $this->ensureApprovedOrganization();
 
-        $request->validate([
-            'titulo' => 'required|string|max:150',
-            'categoria' => 'required|string|max:100',
-            'ubicacion' => 'required|string|max:150',
-            'fecha' => 'required|date',
-            'hora_inicio' => 'required|date_format:H:i',
-            'hora_fin' => 'required|date_format:H:i|after:hora_inicio',
-            'cupos' => 'required|integer|min:1',
-            'descripcion' => 'required|string',
-            'imagen' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+        $datos = $request->validate([
+            'titulo' => [
+                'required',
+                'string',
+                'max:150'
+            ],
+            'categoria' => [
+                'required',
+                'string',
+                'max:100'
+            ],
+            'ubicacion' => [
+                'required',
+                'string',
+                'max:150'
+            ],
+            'fecha' => [
+                'required',
+                'date',
+                'after_or_equal:today'
+            ],
+            'hora_inicio' => [
+                'required',
+                'date_format:H:i'
+            ],
+            'hora_fin' => [
+                'required',
+                'date_format:H:i',
+                'after:hora_inicio'
+            ],
+            'cupos' => [
+                'required',
+                'integer',
+                'min:1',
+                'max:10000'
+            ],
+            'descripcion' => [
+                'required',
+                'string',
+                'max:10000'
+            ],
+            'imagen' => [
+                'nullable',
+                'image',
+                'mimes:jpg,jpeg,png,webp',
+                'max:2048'
+            ],
         ]);
 
-        $user = auth()->user();
+        $usuario = auth()->user();
+
         $organizacion = Organizacion::updateOrCreate(
-            ['user_id' => $user->id],
             [
-                'nombre' => $user->nombre_organizacion ?: $user->name,
-                'descripcion' => $user->descripcion_organizacion,
+                'user_id' => $usuario->id
+            ],
+            [
+                'nombre' => $usuario->nombre_organizacion
+                    ?: $usuario->name,
+                'descripcion' => $usuario->descripcion_organizacion,
             ]
         );
-        $categoria = Categoria::firstOrCreate(['nombre' => $request->categoria]);
 
-        $imagen = $request->file('imagen')
-            ? $request->file('imagen')->store('convocatorias', 'public')
-            : null;
+        $categoria = Categoria::firstOrCreate([
+            'nombre' => $datos['categoria'],
+        ]);
+
+        $imagen = null;
+
+        if ($request->hasFile('imagen')) {
+            $imagen = $request->file('imagen')->store(
+                'convocatorias',
+                'public'
+            );
+        }
 
         Oportunidad::create([
             'id_organizacion' => $organizacion->getKey(),
             'id_categoria' => $categoria->getKey(),
-            'titulo' => $request->titulo,
-            'descripcion' => $request->descripcion,
-            'ubicacion' => $request->ubicacion,
-            'fecha' => $request->fecha,
-            'hora_inicio' => $request->hora_inicio,
-            'hora_fin' => $request->hora_fin,
-            'cupos' => $request->cupos,
-            'user_id' => $user->id,
+            'titulo' => $datos['titulo'],
+            'descripcion' => $datos['descripcion'],
+            'ubicacion' => $datos['ubicacion'],
+            'fecha' => $datos['fecha'],
+            'hora_inicio' => $datos['hora_inicio'],
+            'hora_fin' => $datos['hora_fin'],
+            'cupos' => $datos['cupos'],
+            'user_id' => $usuario->id,
             'imagen' => $imagen,
+            'estado' => 'disponible',
         ]);
 
-        return redirect()->route('dashboard')->with('success', '¡Convocatoria publicada con éxito!');
+        return redirect()
+            ->route('organizacion.panel')
+            ->with(
+                'success',
+                'Oportunidad publicada correctamente.'
+            );
     }
 
-    public function mePostulo(Request $request, $id)
-    {
-        if (!auth()->check()) {
-            return redirect()->route('login');
-        }
-
-        $existe = Postulacion::where('user_id', auth()->id())
-            ->where('oportunidad_id', $id)
-            ->exists();
-
-        if (!$existe) {
-            Postulacion::create([
-                'user_id' => auth()->id(),
-                'oportunidad_id' => $id,
-                'estado' => 'pendiente',
-                'mensaje' => $request->mensaje ?? 'Interesado en participar.',
-            ]);
-        }
-
-        return redirect()->back()->with('success', '¡Tu postulación ha sido enviada!');
-    }
-
-    public function cambiarEstadoPostulacion(Request $request, $id)
-    {
+    public function mePostulo(
+        Request $request,
+        $id
+    ): RedirectResponse {
         abort_unless(
-            auth()->user()?->role === 'organizacion' && auth()->user()->organizacion_aprobada,
-            403
+            auth()->check()
+            && auth()->user()->role === 'voluntario',
+            403,
+            'Solo los voluntarios pueden postularse.'
         );
 
-        $validated = $request->validate([
-            'estado' => 'required|in:aceptado,rechazado',
+        $datos = $request->validate([
+            'mensaje' => [
+                'nullable',
+                'string',
+                'max:1000'
+            ],
         ]);
 
-        $postulacion = Postulacion::findOrFail($id);
-        $oportunidad = $postulacion->oportunidad;
-        abort_unless($oportunidad, 404);
+        $mensaje = $datos['mensaje']
+            ?? 'Interesado en participar.';
 
-        $esPropietaria = (int) $oportunidad->user_id === (int) auth()->id()
-            || Organizacion::where('id_organizacion', $oportunidad->id_organizacion)
-                ->where('user_id', auth()->id())
+        $creada = DB::transaction(function () use (
+            $id,
+            $mensaje
+        ) {
+            $oportunidad = Oportunidad::whereKey($id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            if ($oportunidad->estado !== 'disponible') {
+                throw ValidationException::withMessages([
+                    'postulacion' =>
+                        'La convocatoria está cerrada.',
+                ]);
+            }
+
+            if ($oportunidad->fecha < now()->toDateString()) {
+                throw ValidationException::withMessages([
+                    'postulacion' =>
+                        'La fecha de la actividad ya pasó.',
+                ]);
+            }
+
+            $existe = Postulacion::where(
+                'user_id',
+                auth()->id()
+            )
+                ->where(
+                    'oportunidad_id',
+                    $oportunidad->getKey()
+                )
                 ->exists();
-        abort_unless($esPropietaria, 403);
 
-        if ($postulacion->estado !== $validated['estado']) {
-            $postulacion->update(['estado' => $validated['estado']]);
-            $postulacion->voluntario?->notify(new PostulacionEstadoActualizado(
-                $validated['estado'],
-                $oportunidad->titulo
-            ));
-        }
+            if ($existe) {
+                return false;
+            }
 
-        return redirect()->back()->with('success', 'Estado actualizado y notificación enviada al voluntario.');
+            $aceptados = Postulacion::where(
+                'oportunidad_id',
+                $oportunidad->getKey()
+            )
+                ->where('estado', 'aceptado')
+                ->count();
+
+            if ($aceptados >= $oportunidad->cupos) {
+                throw ValidationException::withMessages([
+                    'postulacion' =>
+                        'No quedan cupos disponibles.',
+                ]);
+            }
+
+            Postulacion::create([
+                'user_id' => auth()->id(),
+                'oportunidad_id' => $oportunidad->getKey(),
+                'estado' => 'pendiente',
+                'mensaje' => $mensaje,
+            ]);
+
+            return true;
+        });
+
+        return back()->with(
+            'success',
+            $creada
+                ? 'Tu postulación fue enviada correctamente.'
+                : 'Ya te postulaste a esta oportunidad.'
+        );
+    }
+
+    public function cambiarEstadoPostulacion(
+        Request $request,
+        $id
+    ): RedirectResponse {
+        return app(
+            DecisionPostulacionController::class
+        )->actualizar($request, (int) $id);
     }
 
     public function toggleFavorito($id)
     {
         if (!auth()->check()) {
-            return response()->json(['success' => false, 'redirect' => route('login')], 401);
+            return response()->json([
+                'success' => false,
+                'redirect' => route('login'),
+            ], 401);
         }
 
-        $user = auth()->user();
-        $favoritos = $user->favoritos();
+        abort_unless(
+            auth()->user()->role === 'voluntario',
+            403
+        );
 
-        if ($favoritos->where('oportunidad_id', $id)->exists()) {
-            $favoritos->detach($id);
-            $attached = false;
+        $oportunidad = Oportunidad::findOrFail($id);
+
+        $usuario = auth()->user();
+
+        $favoritos = $usuario->favoritos();
+
+        $existe = $favoritos
+            ->wherePivot(
+                'oportunidad_id',
+                $oportunidad->getKey()
+            )
+            ->exists();
+
+        if ($existe) {
+            $favoritos->detach($oportunidad->getKey());
         } else {
-            $favoritos->attach($id);
-            $attached = true;
+            $favoritos->syncWithoutDetaching([
+                $oportunidad->getKey()
+            ]);
         }
 
         return response()->json([
             'success' => true,
-            'is_favorite' => $attached,
-            'message' => $attached ? 'Añadido a favoritos' : 'Eliminado de favoritos'
+            'is_favorite' => !$existe,
+            'message' => $existe
+                ? 'Eliminado de favoritos.'
+                : 'Agregado a favoritos.',
         ]);
     }
 
     private function ensureApprovedOrganization(): void
     {
         abort_unless(
-            auth()->user()?->role === 'organizacion' && auth()->user()->organizacion_aprobada,
+            auth()->check()
+            && auth()->user()->role === 'organizacion'
+            && auth()->user()->organizacion_aprobada,
             403,
-            'Solo las organizaciones aprobadas pueden publicar oportunidades.'
+            'Solo las organizaciones aprobadas pueden realizar esta acción.'
         );
     }
 }

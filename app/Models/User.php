@@ -11,16 +11,20 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable;
 
+    protected $table = 'users';
+
     protected $fillable = [
         'name',
         'email',
         'password',
         'role',
-        'organizacion_aprobada',
         'telefono',
         'nombre_organizacion',
         'ruc',
         'descripcion_organizacion',
+        'organizacion_aprobada',
+        'intereses',
+        'habilidades',
     ];
 
     protected $hidden = [
@@ -37,29 +41,65 @@ class User extends Authenticatable
         ];
     }
 
-    // Métodos para verificar rol
-    public function esVoluntario()
+    public function esVoluntario(): bool
     {
         return $this->role === 'voluntario';
     }
 
-    public function esOrganizacion()
+    public function esOrganizacion(): bool
     {
         return $this->role === 'organizacion';
     }
 
-    // Relación con Oportunidades Favoritas
+    public function esAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
+
+    public function organizacion()
+    {
+        return $this->hasOne(
+            Organizacion::class,
+            'user_id',
+            'id'
+        );
+    }
+
+    public function postulaciones()
+    {
+        return $this->hasMany(
+            Postulacion::class,
+            'user_id',
+            'id'
+        );
+    }
+
     public function favoritos()
     {
-        $foreignKeyOportunidad = Schema::hasColumn('oportunidades', 'id_oportunidad') ? 'id_oportunidad' : 'id';
-        
+        $claveOportunidad = Schema::hasColumn(
+            'oportunidades',
+            'id_oportunidad'
+        ) ? 'id_oportunidad' : 'id';
+
         return $this->belongsToMany(
             Oportunidad::class,
             'favoritos',
             'user_id',
             'oportunidad_id',
             'id',
-            $foreignKeyOportunidad
+            $claveOportunidad
+        );
+    }
+
+    public function oportunidadesCreadas()
+    {
+        return $this->hasManyThrough(
+            Oportunidad::class,
+            Organizacion::class,
+            'user_id',
+            'id_organizacion',
+            'id',
+            'id_organizacion'
         );
     }
 }
