@@ -34,8 +34,9 @@
             background-color: #f2f9e8;
         }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/volunthub-global.css') }}?v=1">
 </head>
-<body class="d-flex align-items-center min-vh-100 py-5">
+<body class="vh-app d-flex align-items-center min-vh-100 py-5">
     <div class="container">
         <div class="row justify-content-center">
             <div class="col-md-7 col-lg-6">

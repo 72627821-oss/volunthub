@@ -1,0 +1,493 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* IDENTIDAD VISUAL DE VOLUNTHUB */
+
+body.vh-app {
+    --vh-primary: #8cc63f;
+    --vh-primary-hover: #78af30;
+    --vh-dark: #183d2c;
+    --vh-text: #20342a;
+    --vh-muted: #718076;
+    --vh-bg: #f7faf6;
+    --vh-soft: #eef8e7;
+    --vh-border: #e5ede3;
+    --vh-shadow: 0 8px 30px rgba(27, 60, 35, .06);
+
+    margin: 0;
+    background: var(--vh-bg) !important;
+    color: var(--vh-text) !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+}
+
+.vh-app *,
+.vh-app *::before,
+.vh-app *::after {
+    box-sizing: border-box;
+}
+
+.vh-app h1,
+.vh-app h2,
+.vh-app h3,
+.vh-app h4,
+.vh-app h5,
+.vh-app h6 {
+    font-family: inherit;
+    font-weight: 800;
+    letter-spacing: -.5px;
+}
+
+.vh-app a,
+.vh-app button {
+    transition: background-color .2s,
+                color .2s,
+                border-color .2s,
+                box-shadow .2s,
+                transform .2s;
+}
+
+.vh-app :focus-visible {
+    outline: 3px solid rgba(140, 198, 63, .65);
+    outline-offset: 2px;
+}
+
+/* BARRAS LATERALES DE LOS TRES ROLES */
+
+.vh-app .sidebar {
+    background: #ffffff !important;
+    color: var(--vh-text) !important;
+    border-right: 1px solid var(--vh-border);
+    min-height: 100vh;
+    padding: 28px 17px !important;
+}
+
+.vh-app .sidebar .logo,
+.vh-app .sidebar h3,
+.vh-app .sidebar h2 {
+    color: var(--vh-dark) !important;
+    font-weight: 800 !important;
+    letter-spacing: -1px;
+}
+
+.vh-app .sidebar p,
+.vh-app .sidebar .text-white-50 {
+    color: var(--vh-muted) !important;
+}
+
+.vh-app .sidebar nav a,
+.vh-app .sidebar > a {
+    display: block;
+    color: #5c7063 !important;
+    background: transparent !important;
+    text-decoration: none;
+    border-radius: 12px !important;
+    padding: 12px 14px !important;
+    margin-bottom: 5px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.vh-app .sidebar nav a:hover,
+.vh-app .sidebar > a:hover,
+.vh-app .sidebar nav a:focus-visible {
+    color: #3b7125 !important;
+    background: var(--vh-soft) !important;
+}
+
+.vh-app .sidebar nav a.active,
+.vh-app .sidebar > a.active {
+    color: #315d20 !important;
+    background: #e5f4d8 !important;
+}
+
+.vh-app .sidebar hr {
+    border-color: var(--vh-border) !important;
+    opacity: 1;
+}
+
+.vh-app .sidebar .btn-light {
+    background: #f6f8f5 !important;
+    border: 1px solid var(--vh-border) !important;
+    color: var(--vh-dark) !important;
+}
+
+/* CONTENIDO PRINCIPAL */
+
+.vh-app .main-content {
+    min-width: 0;
+    padding: 32px 36px !important;
+}
+
+.vh-app .welcome,
+.vh-app .hero {
+    background: linear-gradient(
+        120deg,
+        #ffffff 0%,
+        #eff9e7 100%
+    ) !important;
+    border: 1px solid #e1eddb !important;
+    color: var(--vh-text) !important;
+    border-radius: 24px !important;
+    padding: 32px !important;
+    box-shadow: var(--vh-shadow);
+}
+
+.vh-app .welcome h1,
+.vh-app .welcome h2,
+.vh-app .welcome h3,
+.vh-app .hero h1,
+.vh-app .hero h2,
+.vh-app .hero h3 {
+    color: var(--vh-dark) !important;
+    font-weight: 800 !important;
+}
+
+.vh-app .welcome p,
+.vh-app .hero p {
+    color: #63796b !important;
+    line-height: 1.75;
+}
+
+/* TARJETAS Y MODULOS */
+
+.vh-app .stat-card,
+.vh-app .content-card,
+.vh-app .custom-card,
+.vh-app .favorite-card,
+.vh-app .convocatoria,
+.vh-app .detail-card,
+.vh-app .card {
+    background: #ffffff !important;
+    border: 1px solid var(--vh-border) !important;
+    border-radius: 20px !important;
+    box-shadow: var(--vh-shadow) !important;
+}
+
+.vh-app .stat-card {
+    height: 100%;
+}
+
+.vh-app .stat-number {
+    color: var(--vh-dark) !important;
+    font-size: 32px !important;
+    font-weight: 800 !important;
+    letter-spacing: -1px;
+}
+
+.vh-app .stat-card .card-body,
+.vh-app .content-card > .card-body {
+    padding: 24px !important;
+}
+
+.vh-app .quick-link {
+    display: block;
+    height: 100%;
+    padding: 23px !important;
+    color: var(--vh-dark) !important;
+    background: #ffffff !important;
+    border: 1px solid var(--vh-border) !important;
+    border-radius: 18px !important;
+    box-shadow: var(--vh-shadow);
+    text-decoration: none !important;
+}
+
+.vh-app .quick-link:hover {
+    background: #f1faeb !important;
+    border-color: #cce6b9 !important;
+    color: var(--vh-dark) !important;
+    transform: translateY(-3px);
+}
+
+.vh-app .quick-link strong {
+    color: var(--vh-dark);
+}
+
+.vh-app .quick-link small {
+    color: var(--vh-muted);
+    line-height: 1.7;
+}
+
+/* NAVEGACION SUPERIOR */
+
+.vh-app .navbar-custom,
+.vh-app .navbar.bg-dark,
+.vh-app .navbar.bg-success {
+    background: #ffffff !important;
+    border-bottom: 1px solid var(--vh-border);
+    box-shadow: 0 3px 15px rgba(25, 60, 35, .035);
+}
+
+.vh-app .navbar-custom .navbar-brand,
+.vh-app .navbar-dark .navbar-brand,
+.vh-app .navbar-custom .nav-link {
+    color: var(--vh-dark) !important;
+    font-weight: 800;
+}
+
+.vh-app .navbar-custom .btn-outline-light,
+.vh-app .navbar-dark .btn-outline-light {
+    border-color: #cee4be !important;
+    background: #ffffff !important;
+    color: #426f2a !important;
+}
+
+.vh-app .navbar-custom .btn-outline-light:hover,
+.vh-app .navbar-dark .btn-outline-light:hover {
+    background: var(--vh-soft) !important;
+}
+
+.vh-app .navbar-custom .navbar-toggler {
+    border-color: #d9e8d3;
+}
+
+/* FORMULARIOS */
+
+.vh-app .form-control,
+.vh-app .form-select,
+.vh-app input:not([type="checkbox"]):not([type="radio"]),
+.vh-app textarea,
+.vh-app select {
+    border: 1px solid #dfe9de;
+    border-radius: 12px;
+    background-color: #ffffff;
+    color: var(--vh-text);
+    font-family: inherit;
+}
+
+.vh-app .form-control,
+.vh-app .form-select {
+    min-height: 43px;
+    padding: 10px 13px;
+}
+
+.vh-app .form-control:focus,
+.vh-app .form-select:focus,
+.vh-app input:focus,
+.vh-app textarea:focus {
+    border-color: var(--vh-primary) !important;
+    box-shadow: 0 0 0 4px rgba(140, 198, 63, .14) !important;
+    outline: none;
+}
+
+.vh-app .form-label,
+.vh-app label {
+    color: #405648;
+    font-weight: 600;
+}
+
+.vh-app .search-box {
+    background: #f8fbf6 !important;
+    padding: 20px !important;
+    border: 1px solid var(--vh-border);
+    border-radius: 16px !important;
+}
+
+/* BOTONES */
+
+.vh-app .btn,
+.vh-app .btn-green-main {
+    border-radius: 11px !important;
+    font-family: inherit;
+    font-weight: 700;
+    padding: 10px 16px;
+}
+
+.vh-app .btn-success,
+.vh-app .btn-primary,
+.vh-app .btn-green-main {
+    background: var(--vh-primary) !important;
+    border-color: var(--vh-primary) !important;
+    color: #1f381f !important;
+}
+
+.vh-app .btn-success:hover,
+.vh-app .btn-primary:hover,
+.vh-app .btn-green-main:hover {
+    background: var(--vh-primary-hover) !important;
+    border-color: var(--vh-primary-hover) !important;
+    color: #17331a !important;
+}
+
+.vh-app .btn-outline-success,
+.vh-app .btn-outline-primary {
+    background: #ffffff !important;
+    border-color: #a9cf91 !important;
+    color: #44782d !important;
+}
+
+.vh-app .btn-outline-success:hover,
+.vh-app .btn-outline-primary:hover {
+    background: var(--vh-soft) !important;
+    color: #315b24 !important;
+}
+
+.vh-app .btn-outline-danger {
+    background: #ffffff;
+}
+
+.vh-app .badge {
+    border-radius: 9px !important;
+    padding: 7px 10px;
+    font-weight: 700;
+}
+
+.vh-app .badge.bg-success {
+    background: #e4f5d9 !important;
+    color: #326420 !important;
+}
+
+.vh-app .badge.bg-warning {
+    background: #fff3cd !important;
+    color: #785300 !important;
+}
+
+/* TABLAS */
+
+.vh-app .table {
+    --bs-table-bg: transparent;
+    color: var(--vh-text);
+    font-size: 12px;
+}
+
+.vh-app .table thead th,
+.vh-app .table th {
+    background: #eef7e9 !important;
+    color: #3a6145 !important;
+    padding: 14px !important;
+    font-weight: 800;
+    border-color: #e2ebe0;
+    white-space: nowrap;
+}
+
+.vh-app .table td {
+    padding: 13px 14px !important;
+    border-color: #edf1eb;
+    vertical-align: middle;
+}
+
+.vh-app .table tbody tr:hover td {
+    background: #f7fbf5 !important;
+}
+
+.vh-app .table-responsive {
+    border-radius: 14px;
+}
+
+/* OPORTUNIDADES Y CERTIFICADOS */
+
+.vh-app .detail-box {
+    background: var(--vh-soft) !important;
+    border: 1px solid #e0ecd8;
+    border-radius: 14px !important;
+}
+
+.vh-app .notification-item {
+    background: #ffffff;
+    border: 1px solid var(--vh-border);
+    border-radius: 14px !important;
+}
+
+.vh-app .notification-unread {
+    background: #f0fae8 !important;
+    border-color: #c4e7a9 !important;
+}
+
+.vh-app .match {
+    background: #e4f5d9 !important;
+    color: #37692b !important;
+}
+
+.vh-app .alert {
+    border-radius: 13px;
+    padding: 14px 18px;
+}
+
+.vh-app .alert-success {
+    background: #eaf7e5;
+    color: #315d2b;
+    border-color: #cce8bf;
+}
+
+/* PAGINACION */
+
+.vh-app .pagination .page-link {
+    color: #41752a;
+    border-color: var(--vh-border);
+}
+
+.vh-app .pagination .active .page-link {
+    background: var(--vh-primary);
+    border-color: var(--vh-primary);
+    color: #17331a;
+}
+
+/* ANIMACIONES SUAVES */
+
+@media (prefers-reduced-motion: no-preference) {
+    .vh-app .stat-card,
+    .vh-app .quick-link,
+    .vh-app .content-card {
+        transition: transform .2s ease,
+                    box-shadow .2s ease;
+    }
+
+    .vh-app .stat-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 32px rgba(25, 60, 35, .09) !important;
+    }
+}
+
+/* DISEÑO RESPONSIVE */
+
+@media (max-width: 991px) {
+    .vh-app .main-content {
+        padding: 24px 20px !important;
+    }
+}
+
+@media (max-width: 767px) {
+    .vh-app .sidebar {
+        min-height: auto;
+        border-right: 0;
+        border-bottom: 1px solid var(--vh-border);
+        padding: 18px !important;
+    }
+
+    .vh-app .sidebar nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .vh-app .sidebar nav a {
+        margin-bottom: 0;
+        padding: 9px 11px !important;
+    }
+
+    .vh-app .main-content {
+        padding: 18px 13px !important;
+    }
+
+    .vh-app .welcome,
+    .vh-app .hero {
+        padding: 22px 18px !important;
+        border-radius: 18px !important;
+    }
+
+    .vh-app .welcome h1,
+    .vh-app .welcome h2,
+    .vh-app .hero h1,
+    .vh-app .hero h2 {
+        font-size: 23px;
+    }
+
+    .vh-app .stat-number {
+        font-size: 27px !important;
+    }
+
+    .vh-app .stat-card .card-body,
+    .vh-app .content-card > .card-body {
+        padding: 17px !important;
+    }
+}

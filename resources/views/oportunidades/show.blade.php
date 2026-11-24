@@ -39,9 +39,10 @@
             padding: 16px;
         }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/volunthub-global.css') }}?v=1">
 </head>
 
-<body>
+<body class="vh-app">
 
 <nav class="navbar navbar-dark navbar-custom">
     <div class="container">

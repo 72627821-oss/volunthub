@@ -8,9 +8,10 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
           rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/volunthub-global.css') }}?v=1">
 </head>
 
-<body class="bg-light">
+<body class="vh-app bg-light">
 
 <div class="container py-5" style="max-width:720px">
 

@@ -43,9 +43,10 @@
             padding: 20px;
         }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/volunthub-global.css') }}?v=1">
 </head>
 
-<body>
+<body class="vh-app">
 <div class="container py-5" style="max-width:850px">
 
     <div class="hero mb-4">

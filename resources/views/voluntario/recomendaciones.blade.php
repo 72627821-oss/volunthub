@@ -66,9 +66,10 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/volunthub-global.css') }}?v=1">
 </head>
 
-<body>
+<body class="vh-app">
 <div class="container-fluid">
     <div class="row">
 
