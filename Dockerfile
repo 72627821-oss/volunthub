@@ -32,7 +32,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         zip \
         bcmath \
         gd \
-    && a2enmod rewrite \
+    && a2dismod mpm_event mpm_worker && a2enmod mpm_prefork rewrite \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer

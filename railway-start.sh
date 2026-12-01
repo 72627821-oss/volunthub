@@ -22,4 +22,22 @@ sed -i \
 
 php artisan storage:link >/dev/null 2>&1 || true
 
+# VOLUNTHUB: almacenamiento y Apache
+
+cd /var/www/html
+
+mkdir -p storage/app/public
+
+chown -R www-data:www-data storage/app/public
+chmod -R u+rwX,g+rwX storage/app/public
+
+if [ ! -e public/storage ] && [ ! -L public/storage ]; then
+    php artisan storage:link
+fi
+
+a2dismod mpm_event mpm_worker
+a2enmod mpm_prefork rewrite
+
+apache2ctl configtest
+
 exec apache2-foreground
