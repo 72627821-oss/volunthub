@@ -28,3 +28,5 @@ Thumbs.db
 *.bak-namespace
 *.antes-de-corregir
 
+
+/backup_responsive_*/
