@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -5,121 +6,715 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>Oportunidades | VoluntHub</title>
+    <title>Oportunidades de voluntariado | VoluntHub</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
 
+    <!-- Bootstrap Icons -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Fuente de VoluntHub -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- CSS existentes -->
     <link rel="stylesheet" href="{{ asset('css/styles.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/volunthub-global.css') }}">
 
     <style>
+        :root {
+            --vh-dark: #0d3b36;
+            --vh-green: #8cc63f;
+            --vh-green-hover: #78ac31;
+            --vh-green-soft: #eff7e5;
+            --vh-background: #f7faf6;
+            --vh-white: #ffffff;
+            --vh-text: #213b32;
+            --vh-muted: #61746b;
+            --vh-border: #e3ece3;
+            --vh-shadow: 0 8px 28px rgba(13, 59, 54, .06);
+        }
+
         body {
-            background: #f6f9f6;
-            font-family: Arial, sans-serif;
-            color: #21372b;
+            margin: 0;
+            background: var(--vh-background);
+            font-family: "Plus Jakarta Sans", sans-serif;
+            color: var(--vh-text);
         }
 
-        .navbar-volunthub {
-            background: white;
-            border-bottom: 1px solid #e2eae4;
+        /* ======================================
+           NAVBAR
+        ====================================== */
+
+        .vh-navbar {
+            background: #ffffff;
+            border-bottom: 1px solid var(--vh-border);
+            position: relative;
+            z-index: 100;
         }
 
-        .brand {
-            font-weight: 800;
+        .vh-navbar .navbar-brand {
+            color: var(--vh-dark);
             font-size: 25px;
-            color: #14532d;
+            font-weight: 800;
+            letter-spacing: -1px;
             text-decoration: none;
         }
 
-        .brand:hover {
-            color: #166534;
+        .vh-navbar .navbar-brand span {
+            color: var(--vh-green);
         }
 
-        .hero {
-            background: linear-gradient(120deg, #14532d, #16a34a);
-            color: white;
-            padding: 45px 25px;
-            border-radius: 22px;
+        .vh-navbar .nav-link {
+            color: #4b6458;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 10px 12px !important;
+            transition: color .2s ease;
+        }
+
+        .vh-navbar .nav-link:hover,
+        .vh-navbar .nav-link.active {
+            color: var(--vh-dark);
+        }
+
+        .vh-navbar .nav-link.active {
+            position: relative;
+        }
+
+        .vh-navbar .nav-link.active::after {
+            content: "";
+            position: absolute;
+            left: 12px;
+            right: 12px;
+            bottom: 3px;
+            height: 3px;
+            border-radius: 10px;
+            background: var(--vh-green);
+        }
+
+        .vh-btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            border: 1px solid var(--vh-green);
+            background: var(--vh-green);
+            color: var(--vh-dark);
+            border-radius: 11px;
+            padding: 11px 20px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 800;
+            transition: all .2s ease;
+        }
+
+        .vh-btn-primary:hover {
+            background: var(--vh-green-hover);
+            border-color: var(--vh-green-hover);
+            color: var(--vh-dark);
+            transform: translateY(-1px);
+        }
+
+        .vh-btn-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 17px;
+            border: 1px solid #cddfc9;
+            border-radius: 11px;
+            color: var(--vh-dark);
+            background: #fff;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            transition: all .2s ease;
+        }
+
+        .vh-btn-outline:hover {
+            background: var(--vh-green-soft);
+            color: var(--vh-dark);
+            border-color: var(--vh-green);
+        }
+
+        /* ======================================
+           HERO
+        ====================================== */
+
+        .vh-hero {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(
+                115deg,
+                #ffffff 0%,
+                #f1f8e9 100%
+            );
+            border: 1px solid #dcead6;
+            border-radius: 23px;
+            padding: 52px 55px;
             margin-bottom: 30px;
         }
 
-        .search-panel {
-            background: white;
-            padding: 22px;
-            border-radius: 15px;
-            box-shadow: 0 4px 18px rgba(0,0,0,.05);
-        }
-
-        .opportunity-card {
-            background: white;
-            border-radius: 18px;
-            overflow: hidden;
+        .vh-hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
             height: 100%;
-            border: 1px solid #e3eae5;
-            box-shadow: 0 4px 18px rgba(0,0,0,.04);
-            transition: transform .2s;
+            background: var(--vh-green);
         }
 
-        .opportunity-card:hover {
-            transform: translateY(-4px);
-        }
-
-        .opportunity-image {
-            width: 100%;
-            height: 210px;
-            object-fit: cover;
-        }
-
-        .favorite-button {
-            background: white;
-            border: none;
+        .vh-hero::after {
+            content: "";
+            position: absolute;
+            width: 290px;
+            height: 290px;
+            right: -85px;
+            top: -105px;
+            background: rgba(140, 198, 63, .11);
             border-radius: 50%;
-            width: 42px;
-            height: 42px;
-            font-size: 24px;
-            color: #8b9490;
-            box-shadow: 0 3px 12px rgba(0,0,0,.15);
+            pointer-events: none;
         }
 
-        .favorite-button.active {
-            color: #dc2626;
+        .vh-hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 760px;
         }
 
-        .favorite-button:hover {
-            transform: scale(1.05);
+        .vh-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            background: #e9f4dc;
+            color: #426f2b;
+            border: 1px solid #d2e7ba;
+            border-radius: 30px;
+            padding: 8px 13px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: .8px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
         }
 
-        .detail-button {
-            background: #dcfce7;
-            color: #14532d;
-            font-weight: 700;
-            border: none;
+        .vh-eyebrow i {
+            color: #629d27;
+            font-size: 13px;
+        }
+
+        .vh-hero h1 {
+            color: var(--vh-dark);
+            font-weight: 800;
+            font-size: clamp(30px, 4vw, 46px);
+            line-height: 1.18;
+            letter-spacing: -1.7px;
+            margin-bottom: 19px;
+        }
+
+        .vh-hero h1 span {
+            color: #669c2c;
+        }
+
+        .vh-hero p {
+            max-width: 600px;
+            color: #52685c;
+            font-size: 15px;
+            line-height: 1.85;
+            margin-bottom: 0;
+        }
+
+        .vh-hero-line {
+            width: 68px;
+            height: 4px;
+            margin-top: 27px;
             border-radius: 10px;
-            padding: 12px 18px;
-            display: block;
-            text-align: center;
+            background: var(--vh-green);
+        }
+
+        /* ======================================
+           BUSCADOR
+        ====================================== */
+
+        .vh-search-panel {
+            padding: 25px;
+            background: var(--vh-white);
+            border: 1px solid var(--vh-border);
+            border-radius: 18px;
+            box-shadow: var(--vh-shadow);
+            margin-bottom: 35px;
+        }
+
+        .vh-search-panel label {
+            color: var(--vh-dark);
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 11px;
+        }
+
+        .vh-search-input-wrap {
+            position: relative;
+        }
+
+        .vh-search-input-wrap > i {
+            position: absolute;
+            left: 17px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #83988b;
+            font-size: 19px;
+            pointer-events: none;
+        }
+
+        .vh-search-input {
+            width: 100%;
+            min-height: 49px;
+            background: #fafcf9;
+            border: 1px solid #dfe8dd;
+            border-radius: 11px;
+            padding: 12px 16px 12px 48px;
+            font-family: inherit;
+            font-size: 13px;
+            color: var(--vh-dark);
+        }
+
+        .vh-search-input:focus {
+            outline: none;
+            border-color: var(--vh-green);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(140, 198, 63, .12);
+        }
+
+        .vh-search-button {
+            width: 100%;
+            min-height: 49px;
+            border: none;
+            border-radius: 11px;
+            background: var(--vh-green);
+            color: var(--vh-dark);
+            font-weight: 800;
+            font-size: 13px;
+            transition: background .2s;
+        }
+
+        .vh-search-button:hover {
+            background: var(--vh-green-hover);
+        }
+
+        .vh-search-result {
+            margin-top: 16px;
+            font-size: 12px;
+            color: var(--vh-muted);
+        }
+
+        .vh-search-result a {
+            color: #4c822a;
+            font-weight: 800;
             text-decoration: none;
         }
 
-        .detail-button:hover {
-            background: #bbf7d0;
-            color: #14532d;
+        /* ======================================
+           TÍTULO DE RESULTADOS
+        ====================================== */
+
+        .vh-section-heading {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
         }
 
-        .footer {
-            background: #123f28;
-            color: white;
-            margin-top: 55px;
-            padding: 35px 0;
+        .vh-section-kicker {
+            color: #679c35;
+            font-size: 11px;
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 7px;
         }
 
-        @media(max-width:767px) {
-            .hero {
-                padding: 28px 20px;
+        .vh-section-title {
+            color: var(--vh-dark);
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: -.6px;
+            margin-bottom: 0;
+        }
+
+        .vh-results-count {
+            padding: 9px 14px;
+            background: #eaf4df;
+            color: #476f31;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        /* ======================================
+           TARJETAS DE OPORTUNIDADES
+        ====================================== */
+
+        .vh-card {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            background: #fff;
+            border: 1px solid var(--vh-border);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 4px 18px rgba(13, 59, 54, .035);
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+
+        .vh-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 35px rgba(13, 59, 54, .10);
+        }
+
+        .vh-card-image-box {
+            height: 205px;
+            position: relative;
+            overflow: hidden;
+            background: #eaf1e6;
+        }
+
+        .vh-card-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .35s ease;
+        }
+
+        .vh-card:hover .vh-card-image {
+            transform: scale(1.045);
+        }
+
+        .vh-card-top {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            right: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .vh-category {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            max-width: 78%;
+            padding: 8px 11px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, .97);
+            color: var(--vh-dark);
+            box-shadow: 0 3px 12px rgba(0, 0, 0, .08);
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .vh-category span {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .vh-category i {
+            color: #649b29;
+            flex-shrink: 0;
+        }
+
+        .vh-favorite {
+            display: grid;
+            place-items: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid #e7ede4;
+            background: #fff;
+            color: #7c8c80;
+            box-shadow: 0 3px 12px rgba(0,0,0,.1);
+            font-size: 20px;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all .2s ease;
+        }
+
+        .vh-favorite:hover {
+            color: #be4151;
+            transform: scale(1.07);
+        }
+
+        .vh-favorite.active {
+            background: #fff0f1;
+            color: #d74458;
+        }
+
+        .vh-favorite:disabled {
+            opacity: .6;
+            cursor: wait;
+        }
+
+        .vh-card-body {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .vh-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            align-self: flex-start;
+            padding: 7px 10px;
+            border-radius: 7px;
+            font-size: 10px;
+            font-weight: 800;
+            margin-bottom: 17px;
+        }
+
+        .vh-status.available {
+            background: #eaf6df;
+            color: #477a26;
+        }
+
+        .vh-status.closed {
+            background: #f0f2f0;
+            color: #65726b;
+        }
+
+        .vh-organization {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #718579;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .vh-card-title {
+            color: var(--vh-dark);
+            font-size: 18px;
+            font-weight: 800;
+            line-height: 1.45;
+            letter-spacing: -.3px;
+            margin-bottom: 11px;
+        }
+
+        .vh-description {
+            color: var(--vh-muted);
+            font-size: 12px;
+            line-height: 1.8;
+            margin-bottom: 18px;
+        }
+
+        .vh-card-divider {
+            border-top: 1px solid #edf1eb;
+            margin-bottom: 17px;
+        }
+
+        .vh-info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+            margin-bottom: 23px;
+        }
+
+        .vh-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            color: #52695a;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .vh-info-item i {
+            color: #679b33;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .vh-info-item strong {
+            color: var(--vh-dark);
+            font-weight: 800;
+        }
+
+        .vh-detail-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            width: 100%;
+            padding: 13px 16px;
+            border-radius: 10px;
+            background: var(--vh-green-soft);
+            border: 1px solid #dcebc9;
+            color: var(--vh-dark);
+            text-decoration: none;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 800;
+            transition: all .2s ease;
+        }
+
+        .vh-detail-button:hover {
+            background: var(--vh-green);
+            border-color: var(--vh-green);
+            color: var(--vh-dark);
+        }
+
+        /* ======================================
+           SIN RESULTADOS
+        ====================================== */
+
+        .vh-empty {
+            background: #fff;
+            border: 1px solid var(--vh-border);
+            border-radius: 18px;
+            padding: 60px 25px;
+            text-align: center;
+        }
+
+        .vh-empty-icon {
+            display: grid;
+            place-items: center;
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 20px;
+            border-radius: 20px;
+            background: var(--vh-green-soft);
+            color: #689f31;
+            font-size: 32px;
+        }
+
+        .vh-empty h3 {
+            color: var(--vh-dark);
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .vh-empty p {
+            color: var(--vh-muted);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* ======================================
+           PAGINACIÓN
+        ====================================== */
+
+        .vh-pagination .page-link {
+            color: var(--vh-dark);
+            background: #fff;
+            border-color: var(--vh-border);
+        }
+
+        .vh-pagination .page-item.active .page-link {
+            color: var(--vh-dark);
+            background: var(--vh-green);
+            border-color: var(--vh-green);
+            font-weight: 800;
+        }
+
+        /* ======================================
+           FOOTER
+        ====================================== */
+
+        .vh-footer {
+            background: var(--vh-dark);
+            color: #fff;
+            padding: 43px 0;
+            margin-top: 70px;
+        }
+
+        .vh-footer-brand {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -.8px;
+            margin-bottom: 10px;
+        }
+
+        .vh-footer-brand span {
+            color: var(--vh-green);
+        }
+
+        .vh-footer p {
+            color: #d2e3d7;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .vh-footer a {
+            color: #e6f1e9;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .vh-footer a:hover {
+            color: var(--vh-green);
+        }
+
+        /* ======================================
+           RESPONSIVE
+        ====================================== */
+
+        @media (max-width: 991px) {
+            .vh-navbar .nav-link.active::after {
+                display: none;
             }
 
-            .opportunity-image {
-                height: 190px;
+            .vh-navbar .navbar-collapse {
+                padding-top: 15px;
+                padding-bottom: 10px;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .vh-hero {
+                padding: 35px 25px;
+                border-radius: 17px;
+            }
+
+            .vh-hero h1 {
+                letter-spacing: -1px;
+            }
+
+            .vh-hero p {
+                font-size: 13px;
+            }
+
+            .vh-search-panel {
+                padding: 20px;
+            }
+
+            .vh-card-image-box {
+                height: 195px;
+            }
+
+            .vh-section-title {
+                font-size: 20px;
+            }
+
+            .vh-footer {
+                text-align: center;
             }
         }
     </style>
@@ -127,20 +722,26 @@
 
 <body>
 
-<nav class="navbar navbar-expand-lg navbar-volunthub">
+<!-- ======================================
+     NAVBAR
+====================================== -->
+
+<nav class="navbar navbar-expand-lg vh-navbar">
     <div class="container py-2">
 
-        <a href="{{ route('home') }}" class="brand">
-            VoluntHub
+        <a href="{{ route('home') }}" class="navbar-brand">
+            Volunt<span>Hub</span>
         </a>
 
-        <button class="navbar-toggler"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#menuPrincipal"
-                aria-controls="menuPrincipal"
-                aria-expanded="false"
-                aria-label="Abrir menú">
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#menuPrincipal"
+            aria-controls="menuPrincipal"
+            aria-expanded="false"
+            aria-label="Abrir menú"
+        >
             <span class="navbar-toggler-icon"></span>
         </button>
 
@@ -148,93 +749,153 @@
 
             <div class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
 
-                <a class="nav-link" href="{{ route('home') }}">
+                <a
+                    class="nav-link"
+                    href="{{ route('home') }}"
+                >
                     Inicio
                 </a>
 
-                <a class="nav-link active fw-bold"
-                   href="{{ route('oportunidades.index') }}">
+                <a
+                    class="nav-link active"
+                    aria-current="page"
+                    href="{{ route('oportunidades.index') }}"
+                >
                     Oportunidades
                 </a>
 
-                <a class="nav-link" href="{{ route('nosotros') }}">
+                <a
+                    class="nav-link"
+                    href="{{ route('nosotros') }}"
+                >
                     Nosotros
                 </a>
 
                 @auth
-                    <a class="btn btn-outline-success"
-                       href="{{ route('dashboard') }}">
+
+                    <a
+                        href="{{ route('dashboard') }}"
+                        class="vh-btn-outline"
+                    >
+                        <i class="bi bi-grid"></i>
                         Mi panel
                     </a>
 
-                    <form method="POST"
-                          action="{{ route('logout') }}">
+                    <form
+                        method="POST"
+                        action="{{ route('logout') }}"
+                        class="mb-0"
+                    >
                         @csrf
 
-                        <button class="btn btn-outline-danger">
+                        <button
+                            type="submit"
+                            class="vh-btn-outline"
+                        >
+                            <i class="bi bi-box-arrow-right"></i>
                             Cerrar sesión
                         </button>
                     </form>
+
                 @else
-                    <a class="nav-link" href="{{ route('login') }}">
+
+                    <a
+                        class="nav-link"
+                        href="{{ route('login') }}"
+                    >
                         Iniciar sesión
                     </a>
 
-                    <a class="btn btn-success"
-                       href="{{ route('register') }}">
+                    <a
+                        class="vh-btn-primary"
+                        href="{{ route('register') }}"
+                    >
+                        <i class="bi bi-person-plus"></i>
                         Crear cuenta
                     </a>
+
                 @endauth
 
             </div>
+
         </div>
     </div>
 </nav>
 
+<!-- ======================================
+     CONTENIDO PRINCIPAL
+====================================== -->
+
 <main class="container py-5">
 
-    <section class="hero">
+    <!-- HERO -->
 
-        <span class="small fw-bold text-uppercase">
-            VoluntHub · Comunidad y participación
-        </span>
+    <section class="vh-hero">
+        <div class="vh-hero-content">
 
-        <h1 class="display-5 fw-bold mt-2">
-            Oportunidades de voluntariado
-        </h1>
+            <div class="vh-eyebrow">
+                <i class="bi bi-heart-pulse"></i>
+                VoluntHub · Comunidad y participación
+            </div>
 
-        <p class="mb-0">
-            Explora actividades, encuentra causas que te
-            interesen y participa en tu comunidad.
-        </p>
+            <h1>
+                Oportunidades de
+                <span>voluntariado</span>
+            </h1>
 
+            <p>
+                Encuentra actividades que conecten con tus
+                intereses, descubre organizaciones comprometidas
+                y participa en iniciativas que generan un
+                impacto positivo en nuestra comunidad.
+            </p>
+
+            <div class="vh-hero-line"></div>
+
+        </div>
     </section>
 
-    <section class="search-panel mb-4">
+    <!-- BUSCADOR -->
 
-        <form method="GET"
-              action="{{ route('oportunidades.index') }}"
-              class="row g-3 align-items-end">
+    <section class="vh-search-panel">
+
+        <form
+            method="GET"
+            action="{{ route('oportunidades.index') }}"
+            class="row g-3 align-items-end"
+        >
 
             <div class="col-md-9">
 
-                <label class="form-label fw-semibold">
-                    Buscar oportunidades
+                <label for="search" class="form-label">
+                    Encuentra tu próxima oportunidad
                 </label>
 
-                <input type="search"
-                       name="search"
-                       class="form-control form-control-lg"
-                       maxlength="100"
-                       value="{{ $buscar }}"
-                       placeholder="Título, categoría o ubicación">
+                <div class="vh-search-input-wrap">
 
+                    <i class="bi bi-search"></i>
+
+                    <input
+                        type="search"
+                        id="search"
+                        name="search"
+                        class="vh-search-input"
+                        maxlength="100"
+                        value="{{ $buscar }}"
+                        placeholder="Buscar por título, categoría o ubicación..."
+                    >
+
+                </div>
             </div>
 
             <div class="col-md-3">
 
-                <button class="btn btn-success btn-lg w-100">
-                    Buscar
+                <button
+                    type="submit"
+                    class="vh-search-button"
+                >
+                    <i class="bi bi-search me-2"></i>
+                    Buscar oportunidades
                 </button>
 
             </div>
@@ -242,34 +903,49 @@
         </form>
 
         @if($buscar !== '')
-            <div class="mt-3">
-                <span class="text-muted">
-                    Resultados para:
-                    <strong>{{ $buscar }}</strong>
-                </span>
 
-                <a href="{{ route('oportunidades.index') }}"
-                   class="ms-2 text-success">
+            <div class="vh-search-result">
+
+                Resultados para:
+                <strong>{{ $buscar }}</strong>
+
+                <a
+                    href="{{ route('oportunidades.index') }}"
+                    class="ms-2"
+                >
+                    <i class="bi bi-x-circle"></i>
                     Limpiar búsqueda
                 </a>
+
             </div>
+
         @endif
 
     </section>
 
-    <div class="d-flex flex-wrap justify-content-between
-                align-items-center gap-2 mb-4">
+    <!-- ENCABEZADO DE RESULTADOS -->
 
-        <h2 class="h4 fw-bold mb-0">
-            Actividades disponibles para explorar
-        </h2>
+    <section class="vh-section-heading">
 
-        <span class="text-muted">
+        <div>
+            <div class="vh-section-kicker">
+                Explora y participa
+            </div>
+
+            <h2 class="vh-section-title">
+                Actividades de voluntariado
+            </h2>
+        </div>
+
+        <div class="vh-results-count">
+            <i class="bi bi-collection me-1"></i>
             {{ $oportunidades->total() }}
             oportunidades encontradas
-        </span>
+        </div>
 
-    </div>
+    </section>
+
+    <!-- TARJETAS -->
 
     <div class="row g-4">
 
@@ -285,137 +961,195 @@
 
                 $imagen = $item->imagen
                     ? \Illuminate\Support\Facades\Storage::disk('public')->url($item->imagen)
-                    : asset('img/bosques.jpg');
+                    : asset('img/bosques.jpeg');
 
                 $fechaPasada = $item->fecha
-                    && $item->fecha < now()->toDateString();
+                    && \Carbon\Carbon::parse($item->fecha)
+                        ->startOfDay()
+                        ->lt(now()->startOfDay());
 
-                $disponible = $item->estado === 'disponible'
+                $disponible =
+                    $item->estado === 'disponible'
                     && !$fechaPasada;
             @endphp
 
             <div class="col-md-6 col-xl-4">
 
-                <article class="opportunity-card d-flex flex-column">
+                <article class="vh-card">
 
-                    <div class="position-relative">
+                    <!-- IMAGEN -->
 
-                        <img src="{{ $imagen }}"
-                             class="opportunity-image"
-                             alt="Imagen de {{ $item->titulo }}"
-                             loading="lazy"
-                             onerror="this.onerror=null;this.src='{{ asset('img/bosques.jpg') }}'">
+                    <div class="vh-card-image-box">
 
-                        <div class="position-absolute top-0 start-0
-                                    end-0 p-3 d-flex justify-content-between
-                                    align-items-start">
+                        <img
+                            src="{{ $imagen }}"
+                            alt="Imagen de {{ $item->titulo }}"
+                            class="vh-card-image"
+                            loading="lazy"
+                            onerror="this.onerror=null;this.src='{{ asset('img/bosques.jpeg') }}'"
+                        >
 
-                            <span class="badge bg-light text-dark shadow-sm p-2">
-                                {{ $item->categoria?->nombre ?? 'Voluntariado' }}
+                        <div class="vh-card-top">
+
+                            <span class="vh-category">
+                                <i class="bi bi-leaf"></i>
+                                <span>
+                                    {{ $item->categoria?->nombre ?? 'Voluntariado' }}
+                                </span>
                             </span>
 
                             @auth
+
                                 @if(auth()->user()->role === 'voluntario')
 
-                                    <button type="button"
-                                            class="favorite-button {{ $esFavorito ? 'active' : '' }}"
-                                            data-id="{{ $itemId }}"
-                                            data-url="{{ route('favoritos.toggle', $itemId) }}"
-                                            aria-label="{{ $esFavorito ? 'Quitar de favoritos' : 'Agregar a favoritos' }}"
-                                            title="Guardar en favoritos">
-                                        ♥
+                                    <button
+                                        type="button"
+                                        class="vh-favorite favorite-button {{ $esFavorito ? 'active' : '' }}"
+                                        data-id="{{ $itemId }}"
+                                        data-url="{{ route('favoritos.toggle', $itemId) }}"
+                                        aria-label="{{ $esFavorito ? 'Quitar de favoritos' : 'Agregar a favoritos' }}"
+                                        aria-pressed="{{ $esFavorito ? 'true' : 'false' }}"
+                                        title="{{ $esFavorito ? 'Quitar de favoritos' : 'Agregar a favoritos' }}"
+                                    >
+                                        <i class="bi {{ $esFavorito ? 'bi-heart-fill' : 'bi-heart' }}"></i>
                                     </button>
 
                                 @endif
+
                             @endauth
 
                         </div>
                     </div>
 
-                    <div class="p-4 d-flex flex-column flex-grow-1">
+                    <!-- CUERPO DE TARJETA -->
 
-                        <div class="mb-2">
-                            @if($disponible)
+                    <div class="vh-card-body">
 
-                                <span class="badge bg-success">
-                                    Disponible
-                                </span>
+                        @if($disponible)
 
-                            @else
+                            <span class="vh-status available">
+                                <i class="bi bi-check-circle-fill"></i>
+                                Disponible
+                            </span>
 
-                                <span class="badge bg-secondary">
-                                    Cerrada o finalizada
-                                </span>
+                        @else
 
-                            @endif
+                            <span class="vh-status closed">
+                                <i class="bi bi-lock-fill"></i>
+                                Cerrada o finalizada
+                            </span>
+
+                        @endif
+
+                        <div class="vh-organization">
+                            <i class="bi bi-building"></i>
+                            {{ $item->organizacion?->nombre ?? 'Organización' }}
                         </div>
 
-                        <p class="small text-muted mb-1">
-                            {{ $item->organizacion?->nombre ?? 'Organización' }}
-                        </p>
-
-                        <h3 class="h5 fw-bold">
+                        <h3 class="vh-card-title">
                             {{ $item->titulo }}
                         </h3>
 
-                        <p class="text-muted small">
-                            {{ \Illuminate\Support\Str::limit($item->descripcion, 110) }}
+                        <p class="vh-description">
+                            {{ \Illuminate\Support\Str::limit($item->descripcion, 115) }}
                         </p>
 
-                        <p class="small mb-2">
-                            <strong>Fecha:</strong>
-                            {{ $item->fecha }}
-                        </p>
+                        <div class="vh-card-divider"></div>
 
-                        <p class="small mb-2">
-                            <strong>Horario:</strong>
-                            {{ substr((string)$item->hora_inicio, 0, 5) }}
-                            -
-                            {{ substr((string)$item->hora_fin, 0, 5) }}
-                        </p>
+                        <div class="vh-info-list">
 
-                        <p class="small mb-4">
-                            <strong>Ubicación:</strong>
-                            {{ $item->ubicacion }}
-                        </p>
+                            <div class="vh-info-item">
+                                <i class="bi bi-calendar-event"></i>
+
+                                <div>
+                                    <strong>Fecha:</strong>
+                                    {{ $item->fecha }}
+                                </div>
+                            </div>
+
+                            <div class="vh-info-item">
+                                <i class="bi bi-clock"></i>
+
+                                <div>
+                                    <strong>Horario:</strong>
+                                    {{ substr((string) $item->hora_inicio, 0, 5) }}
+                                    -
+                                    {{ substr((string) $item->hora_fin, 0, 5) }}
+                                </div>
+                            </div>
+
+                            <div class="vh-info-item">
+                                <i class="bi bi-geo-alt"></i>
+
+                                <div>
+                                    <strong>Ubicación:</strong>
+                                    {{ $item->ubicacion }}
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- BOTÓN DE DETALLE -->
 
                         <div class="mt-auto">
 
-                            <a href="{{ route('oportunidades.show', $itemId) }}"
-                               class="detail-button">
+                            <a
+                                href="{{ route('oportunidades.show', $itemId) }}"
+                                class="vh-detail-button"
+                            >
                                 Ver detalles de la oportunidad
+                                <i class="bi bi-arrow-right"></i>
                             </a>
 
                         </div>
+
                     </div>
 
                 </article>
+
             </div>
 
         @empty
 
+            <!-- SIN RESULTADOS -->
+
             <div class="col-12">
 
-                <div class="bg-white border rounded-4 p-5 text-center">
+                <div class="vh-empty">
 
-                    <h3 class="h4 fw-bold">
+                    <div class="vh-empty-icon">
+                        <i class="bi bi-search-heart"></i>
+                    </div>
+
+                    <h3>
                         No encontramos oportunidades
                     </h3>
 
-                    <p class="text-muted">
+                    <p>
                         @if($buscar !== '')
+
                             No hay resultados que coincidan con tu búsqueda.
-                            Prueba con otra palabra.
+                            Prueba con otra palabra o explora todas las actividades.
+
                         @else
+
                             Todavía no hay oportunidades registradas.
+                            Próximamente encontrarás nuevas actividades
+                            para participar en tu comunidad.
+
                         @endif
                     </p>
 
                     @if($buscar !== '')
-                        <a href="{{ route('oportunidades.index') }}"
-                           class="btn btn-outline-success">
-                            Mostrar todas las oportunidades
+
+                        <a
+                            href="{{ route('oportunidades.index') }}"
+                            class="vh-btn-primary mt-2"
+                        >
+                            <i class="bi bi-grid"></i>
+                            Mostrar todas
                         </a>
+
                     @endif
 
                 </div>
@@ -426,9 +1160,11 @@
 
     </div>
 
+    <!-- PAGINACIÓN -->
+
     @if($oportunidades->hasPages())
 
-        <div class="mt-5 d-flex justify-content-center">
+        <div class="vh-pagination mt-5 d-flex justify-content-center">
 
             {{ $oportunidades->links('pagination::bootstrap-5') }}
 
@@ -438,38 +1174,58 @@
 
 </main>
 
-<footer class="footer">
+<!-- ======================================
+     FOOTER
+====================================== -->
 
-    <div class="container d-flex flex-wrap
-                justify-content-between gap-3">
+<footer class="vh-footer">
 
-        <div>
-            <h4 class="fw-bold">
-                VoluntHub
-            </h4>
+    <div class="container">
 
-            <p class="small mb-0">
-                Conectamos personas con causas que transforman Cusco.
-            </p>
-        </div>
+        <div class="row g-4 align-items-center">
 
-        <div class="d-flex align-items-center gap-3">
+            <div class="col-md-7">
 
-            <a href="{{ route('home') }}"
-               class="text-white text-decoration-none">
-                Inicio
-            </a>
+                <div class="vh-footer-brand">
+                    Volunt<span>Hub</span>
+                </div>
 
-            <a href="{{ route('nosotros') }}"
-               class="text-white text-decoration-none">
-                Nosotros
-            </a>
+                <p class="mb-0">
+                    Conectamos personas con causas que transforman Cusco.
+                    Juntos podemos construir una comunidad más solidaria.
+                </p>
+
+            </div>
+
+            <div class="col-md-5">
+
+                <div class="d-flex flex-wrap justify-content-md-end justify-content-center gap-4">
+
+                    <a href="{{ route('home') }}">
+                        Inicio
+                    </a>
+
+                    <a href="{{ route('oportunidades.index') }}">
+                        Oportunidades
+                    </a>
+
+                    <a href="{{ route('nosotros') }}">
+                        Nosotros
+                    </a>
+
+                </div>
+
+            </div>
 
         </div>
 
     </div>
 
 </footer>
+
+<!-- ======================================
+     SCRIPTS
+====================================== -->
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
@@ -478,7 +1234,12 @@
 
         button.addEventListener('click', async function () {
 
+            if (this.disabled) {
+                return;
+            }
+
             const url = this.dataset.url;
+
             const csrf = document.querySelector(
                 'meta[name="csrf-token"]'
             ).content;
@@ -486,6 +1247,7 @@
             this.disabled = true;
 
             try {
+
                 const response = await fetch(url, {
                     method: 'POST',
                     credentials: 'same-origin',
@@ -501,35 +1263,62 @@
                 }
 
                 if (!response.ok) {
-                    throw new Error('No se pudo actualizar el favorito.');
+                    throw new Error(
+                        'No se pudo actualizar el favorito.'
+                    );
                 }
 
                 const data = await response.json();
 
                 if (data.success) {
+
+                    const activo = Boolean(data.is_favorite);
+
                     this.classList.toggle(
                         'active',
-                        data.is_favorite
+                        activo
                     );
 
                     this.setAttribute(
                         'aria-label',
-                        data.is_favorite
+                        activo
                             ? 'Quitar de favoritos'
                             : 'Agregar a favoritos'
                     );
+
+                    this.setAttribute(
+                        'aria-pressed',
+                        activo ? 'true' : 'false'
+                    );
+
+                    this.setAttribute(
+                        'title',
+                        activo
+                            ? 'Quitar de favoritos'
+                            : 'Agregar a favoritos'
+                    );
+
+                    const icono = this.querySelector('i');
+
+                    if (icono) {
+                        icono.className = activo
+                            ? 'bi bi-heart-fill'
+                            : 'bi bi-heart';
+                    }
                 }
 
             } catch (error) {
+
                 alert(
                     'No se pudo guardar el favorito. Inténtalo nuevamente.'
                 );
+
             } finally {
+
                 this.disabled = false;
+
             }
-
         });
-
     });
 </script>
 

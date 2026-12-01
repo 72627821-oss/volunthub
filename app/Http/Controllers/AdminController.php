@@ -9,94 +9,185 @@ use App\Models\Postulacion;
 use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
-use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 
 class AdminController extends Controller
 {
+    /*
+    |--------------------------------------------------------------------------
+    | 1. AUTORIZACIÓN DEL ADMINISTRADOR
+    |--------------------------------------------------------------------------
+    */
+
     private function authorizeAdmin(): void
     {
+        $usuario = auth()->user();
+
         abort_unless(
-            auth()->check()
-            && auth()->user()->role === 'admin',
-            403
+            $usuario !== null
+            && $usuario->esAdmin(),
+            403,
+            'No tienes permisos administrativos.'
         );
     }
+
+    /*
+    |--------------------------------------------------------------------------
+    | 2. DASHBOARD ADMINISTRATIVO
+    |--------------------------------------------------------------------------
+    |
+    | Conserva los buscadores, filtros,
+    | paginadores, estadísticas y gráficos.
+    |
+    */
 
     public function index(Request $request): View
     {
         $this->authorizeAdmin();
 
+        /*
+        |--------------------------------------------------------------------------
+        | BUSCADORES
+        |--------------------------------------------------------------------------
+        */
+
         $buscarUsuarios = trim(
-            (string) $request->input('buscar_usuarios', '')
+            (string) $request->input(
+                'buscar_usuarios',
+                ''
+            )
         );
 
         $buscarOrganizaciones = trim(
-            (string) $request->input('buscar_organizaciones', '')
+            (string) $request->input(
+                'buscar_organizaciones',
+                ''
+            )
         );
 
         $buscarOportunidades = trim(
-            (string) $request->input('buscar_oportunidades', '')
+            (string) $request->input(
+                'buscar_oportunidades',
+                ''
+            )
         );
 
-        $estadoOrganizacion = $request->input(
+        $estadoOrganizacion = (string) $request->input(
             'estado_organizacion',
             ''
         );
 
+        /*
+        |--------------------------------------------------------------------------
+        | VOLUNTARIOS
+        |--------------------------------------------------------------------------
+        */
+
         $usuarios = User::query()
-            ->where('role', 'voluntario')
-            ->when($buscarUsuarios !== '', function ($query) use ($buscarUsuarios) {
-                $query->where(function ($q) use ($buscarUsuarios) {
-                    $q->where('name', 'like', "%{$buscarUsuarios}%")
-                        ->orWhere('email', 'like', "%{$buscarUsuarios}%")
-                        ->orWhere('telefono', 'like', "%{$buscarUsuarios}%");
-                });
-            })
+            ->where(
+                'role',
+                User::ROL_VOLUNTARIO
+            )
+            ->when(
+                $buscarUsuarios !== '',
+                function ($query) use ($buscarUsuarios) {
+                    $query->where(function ($q) use ($buscarUsuarios) {
+                        $q->where(
+                            'name',
+                            'like',
+                            "%{$buscarUsuarios}%"
+                        )
+                        ->orWhere(
+                            'email',
+                            'like',
+                            "%{$buscarUsuarios}%"
+                        )
+                        ->orWhere(
+                            'telefono',
+                            'like',
+                            "%{$buscarUsuarios}%"
+                        );
+                    });
+                }
+            )
             ->latest()
-            ->paginate(10, ['*'], 'pagina_usuarios')
+            ->paginate(
+                10,
+                ['*'],
+                'pagina_usuarios'
+            )
             ->withQueryString();
 
+        /*
+        |--------------------------------------------------------------------------
+        | ORGANIZACIONES
+        |--------------------------------------------------------------------------
+        */
+
         $organizaciones = User::query()
-            ->where('role', 'organizacion')
+            ->where(
+                'role',
+                User::ROL_ORGANIZACION
+            )
             ->when(
                 $buscarOrganizaciones !== '',
                 function ($query) use ($buscarOrganizaciones) {
                     $query->where(function ($q) use ($buscarOrganizaciones) {
-                        $q->where('name', 'like', "%{$buscarOrganizaciones}%")
-                            ->orWhere(
-                                'nombre_organizacion',
-                                'like',
-                                "%{$buscarOrganizaciones}%"
-                            )
-                            ->orWhere(
-                                'email',
-                                'like',
-                                "%{$buscarOrganizaciones}%"
-                            )
-                            ->orWhere(
-                                'ruc',
-                                'like',
-                                "%{$buscarOrganizaciones}%"
-                            );
+                        $q->where(
+                            'name',
+                            'like',
+                            "%{$buscarOrganizaciones}%"
+                        )
+                        ->orWhere(
+                            'nombre_organizacion',
+                            'like',
+                            "%{$buscarOrganizaciones}%"
+                        )
+                        ->orWhere(
+                            'email',
+                            'like',
+                            "%{$buscarOrganizaciones}%"
+                        )
+                        ->orWhere(
+                            'ruc',
+                            'like',
+                            "%{$buscarOrganizaciones}%"
+                        );
                     });
                 }
             )
             ->when(
                 $estadoOrganizacion === 'aprobada',
                 function ($query) {
-                    $query->where('organizacion_aprobada', true);
+                    $query->where(
+                        'organizacion_aprobada',
+                        true
+                    );
                 }
             )
             ->when(
                 $estadoOrganizacion === 'pendiente',
                 function ($query) {
-                    $query->where('organizacion_aprobada', false);
+                    $query->where(
+                        'organizacion_aprobada',
+                        false
+                    );
                 }
             )
             ->latest()
-            ->paginate(10, ['*'], 'pagina_organizaciones')
+            ->paginate(
+                10,
+                ['*'],
+                'pagina_organizaciones'
+            )
             ->withQueryString();
+
+        /*
+        |--------------------------------------------------------------------------
+        | OPORTUNIDADES
+        |--------------------------------------------------------------------------
+        */
 
         $oportunidades = Oportunidad::query()
             ->when(
@@ -122,37 +213,67 @@ class AdminController extends Controller
                 }
             )
             ->latest()
-            ->paginate(10, ['*'], 'pagina_oportunidades')
+            ->paginate(
+                10,
+                ['*'],
+                'pagina_oportunidades'
+            )
             ->withQueryString();
+
+        /*
+        |--------------------------------------------------------------------------
+        | CATEGORÍAS
+        |--------------------------------------------------------------------------
+        */
 
         $categorias = Categoria::query()
             ->orderBy('nombre')
-            ->paginate(10, ['*'], 'pagina_categorias')
+            ->paginate(
+                10,
+                ['*'],
+                'pagina_categorias'
+            )
             ->withQueryString();
+
+        /*
+        |--------------------------------------------------------------------------
+        | ESTADÍSTICAS GENERALES
+        |--------------------------------------------------------------------------
+        |
+        | Se conservan todas las claves que
+        | utiliza la vista admin.index.
+        |
+        */
 
         $estadisticas = [
             'voluntarios' => User::where(
                 'role',
-                'voluntario'
+                User::ROL_VOLUNTARIO
             )->count(),
 
             'organizaciones' => User::where(
                 'role',
-                'organizacion'
+                User::ROL_ORGANIZACION
             )->count(),
 
             'organizaciones_aprobadas' => User::where(
                 'role',
-                'organizacion'
+                User::ROL_ORGANIZACION
             )
-                ->where('organizacion_aprobada', true)
+                ->where(
+                    'organizacion_aprobada',
+                    true
+                )
                 ->count(),
 
             'organizaciones_pendientes' => User::where(
                 'role',
-                'organizacion'
+                User::ROL_ORGANIZACION
             )
-                ->where('organizacion_aprobada', false)
+                ->where(
+                    'organizacion_aprobada',
+                    false
+                )
                 ->count(),
 
             'oportunidades' => Oportunidad::count(),
@@ -165,25 +286,224 @@ class AdminController extends Controller
             'categorias' => Categoria::count(),
         ];
 
-        return view('admin.index', compact(
-            'usuarios',
-            'organizaciones',
-            'oportunidades',
-            'categorias',
-            'estadisticas',
-            'buscarUsuarios',
-            'buscarOrganizaciones',
-            'buscarOportunidades',
-            'estadoOrganizacion'
-        ));
+        /*
+        |--------------------------------------------------------------------------
+        | GRÁFICOS INTERACTIVOS
+        |--------------------------------------------------------------------------
+        |
+        | Datos mensuales para Chart.js.
+        |
+        | Se conservan los últimos 12 meses.
+        |
+        */
+
+        $meses = collect(range(11, 0))
+            ->map(function ($diferencia) {
+                return now()
+                    ->startOfMonth()
+                    ->subMonths($diferencia);
+            });
+
+        $fechaInicio = $meses->first()->copy();
+
+        /*
+        |--------------------------------------------------------------------------
+        | POSTULACIONES POR MES
+        |--------------------------------------------------------------------------
+        */
+
+        $postulacionesMensuales = Postulacion::query()
+            ->selectRaw(
+                "DATE_FORMAT(created_at, '%Y-%m') AS periodo, COUNT(*) AS total"
+            )
+            ->where(
+                'created_at',
+                '>=',
+                $fechaInicio
+            )
+            ->groupBy('periodo')
+            ->pluck(
+                'total',
+                'periodo'
+            );
+
+        /*
+        |--------------------------------------------------------------------------
+        | VOLUNTARIOS POR MES
+        |--------------------------------------------------------------------------
+        */
+
+        $voluntariosMensuales = User::query()
+            ->selectRaw(
+                "DATE_FORMAT(created_at, '%Y-%m') AS periodo, COUNT(*) AS total"
+            )
+            ->where(
+                'role',
+                User::ROL_VOLUNTARIO
+            )
+            ->where(
+                'created_at',
+                '>=',
+                $fechaInicio
+            )
+            ->groupBy('periodo')
+            ->pluck(
+                'total',
+                'periodo'
+            );
+
+        /*
+        |--------------------------------------------------------------------------
+        | OPORTUNIDADES POR MES
+        |--------------------------------------------------------------------------
+        */
+
+        $oportunidadesMensuales = Oportunidad::query()
+            ->selectRaw(
+                "DATE_FORMAT(created_at, '%Y-%m') AS periodo, COUNT(*) AS total"
+            )
+            ->where(
+                'created_at',
+                '>=',
+                $fechaInicio
+            )
+            ->groupBy('periodo')
+            ->pluck(
+                'total',
+                'periodo'
+            );
+
+        /*
+        |--------------------------------------------------------------------------
+        | ESTADOS DE POSTULACIONES
+        |--------------------------------------------------------------------------
+        */
+
+        $estadosPostulaciones = Postulacion::query()
+            ->selectRaw(
+                'estado, COUNT(*) AS total'
+            )
+            ->groupBy('estado')
+            ->pluck(
+                'total',
+                'estado'
+            );
+
+        /*
+        |--------------------------------------------------------------------------
+        | DATOS PARA CHART.JS
+        |--------------------------------------------------------------------------
+        */
+
+        $graficos = [
+            'etiquetas' => $meses
+                ->map(function ($mes) {
+                    return $mes->format('m/Y');
+                })
+                ->values()
+                ->all(),
+
+            'postulaciones' => $meses
+                ->map(function ($mes) use ($postulacionesMensuales) {
+                    return (int) (
+                        $postulacionesMensuales[
+                            $mes->format('Y-m')
+                        ] ?? 0
+                    );
+                })
+                ->values()
+                ->all(),
+
+            'voluntarios' => $meses
+                ->map(function ($mes) use ($voluntariosMensuales) {
+                    return (int) (
+                        $voluntariosMensuales[
+                            $mes->format('Y-m')
+                        ] ?? 0
+                    );
+                })
+                ->values()
+                ->all(),
+
+            'oportunidades' => $meses
+                ->map(function ($mes) use ($oportunidadesMensuales) {
+                    return (int) (
+                        $oportunidadesMensuales[
+                            $mes->format('Y-m')
+                        ] ?? 0
+                    );
+                })
+                ->values()
+                ->all(),
+
+            'estados' => [
+                (int) (
+                    $estadosPostulaciones['pendiente']
+                    ?? 0
+                ),
+
+                (int) (
+                    $estadosPostulaciones['aceptado']
+                    ?? 0
+                ),
+
+                (int) (
+                    $estadosPostulaciones['rechazado']
+                    ?? 0
+                ),
+            ],
+        ];
+
+        /*
+        |--------------------------------------------------------------------------
+        | ENVIAR DATOS AL DASHBOARD
+        |--------------------------------------------------------------------------
+        */
+
+        return view(
+            'admin.index',
+            compact(
+                'usuarios',
+                'organizaciones',
+                'oportunidades',
+                'categorias',
+                'estadisticas',
+                'graficos',
+                'buscarUsuarios',
+                'buscarOrganizaciones',
+                'buscarOportunidades',
+                'estadoOrganizacion'
+            )
+        );
     }
+
+    /*
+    |--------------------------------------------------------------------------
+    | 3. MOSTRAR DETALLE DE USUARIO
+    |--------------------------------------------------------------------------
+    */
 
     public function showUser(User $user): View
     {
         $this->authorizeAdmin();
 
-        return view('admin.usuario-detalle', compact('user'));
+        return view(
+            'admin.usuario-detalle',
+            compact('user')
+        );
     }
+
+    /*
+    |--------------------------------------------------------------------------
+    | 4. ACTUALIZAR USUARIO
+    |--------------------------------------------------------------------------
+    |
+    | No permite cambiar roles ni establecer
+    | aprobaciones mediante este formulario.
+    |
+    | Solo actualiza nombre, email y teléfono.
+    |
+    */
 
     public function updateUser(
         Request $request,
@@ -191,29 +511,54 @@ class AdminController extends Controller
     ): RedirectResponse {
         $this->authorizeAdmin();
 
+        $request->merge([
+            'name' => trim(
+                (string) $request->input('name', '')
+            ),
+            'email' => mb_strtolower(
+                trim(
+                    (string) $request->input('email', '')
+                )
+            ),
+        ]);
+
         $datos = $request->validate([
             'name' => [
                 'required',
                 'string',
-                'max:255'
+                'max:255',
             ],
+
             'email' => [
                 'required',
                 'email',
                 'max:255',
-                Rule::unique('users', 'email')
-                    ->ignore($user->getKey(), $user->getKeyName())
+                Rule::unique(
+                    'users',
+                    'email'
+                )->ignore(
+                    $user->getKey(),
+                    $user->getKeyName()
+                ),
             ],
+
             'telefono' => [
                 'nullable',
                 'string',
-                'max:30'
+                'max:30',
             ],
         ]);
 
+        /*
+         * Se asignan únicamente los
+         * tres campos autorizados.
+         */
         $user->name = $datos['name'];
+
         $user->email = $datos['email'];
+
         $user->telefono = $datos['telefono'] ?? null;
+
         $user->save();
 
         return back()->with(
@@ -222,14 +567,153 @@ class AdminController extends Controller
         );
     }
 
-    public function approveOrganization(User $user): RedirectResponse
-    {
+    /*
+    |--------------------------------------------------------------------------
+    | 5. APROBAR ORGANIZACIÓN
+    |--------------------------------------------------------------------------
+    |
+    | Protección adicional:
+    |
+    | Una organización no puede aprobarse
+    | sin su registro asociado en la tabla
+    | organizaciones.
+    |
+    | Se contemplan las cuentas antiguas
+    | creadas antes de esta mejora.
+    |
+    | La creación de un registro faltante
+    | y la aprobación se hacen juntas.
+    |
+    */
+
+    public function approveOrganization(
+        User $user
+    ): RedirectResponse {
         $this->authorizeAdmin();
 
-        abort_unless($user->role === 'organizacion', 404);
+        $resultado = DB::transaction(
+            function () use ($user) {
 
-        $user->organizacion_aprobada = true;
-        $user->save();
+                /*
+                 * Bloquear usuario durante
+                 * la operación administrativa.
+                 */
+                $cuenta = User::query()
+                    ->lockForUpdate()
+                    ->findOrFail(
+                        $user->getKey()
+                    );
+
+                /*
+                 * Solo organizaciones.
+                 */
+                abort_unless(
+                    $cuenta->esOrganizacion(),
+                    404
+                );
+
+                /*
+                 * Buscar registro relacionado.
+                 */
+                $organizacion = $cuenta
+                    ->organizacion()
+                    ->first();
+
+                /*
+                 * Compatibilidad con cuentas
+                 * antiguas que todavía no tienen
+                 * registro en organizaciones.
+                 */
+                if (!$organizacion) {
+
+                    $nombre = trim(
+                        (string) (
+                            $cuenta->nombre_organizacion
+                            ?? ''
+                        )
+                    );
+
+                    /*
+                     * No inventar el nombre
+                     * de una organización.
+                     *
+                     * El administrador debe
+                     * disponer de datos válidos.
+                     */
+                    if ($nombre === '') {
+                        return 'sin_nombre';
+                    }
+
+                    /*
+                     * La columna nombre de
+                     * organizaciones permite
+                     * como máximo 150 caracteres.
+                     */
+                    if (mb_strlen($nombre) > 150) {
+                        return 'nombre_largo';
+                    }
+
+                    /*
+                     * Crear solamente cuando
+                     * todavía no existe.
+                     */
+                    $cuenta->organizacion()->create([
+                        'nombre' => $nombre,
+
+                        'descripcion' =>
+                            $cuenta->descripcion_organizacion
+                            ?? null,
+
+                        'direccion' => null,
+                    ]);
+                }
+
+                /*
+                 * Evitar una escritura innecesaria
+                 * si ya está aprobada.
+                 */
+                if (
+                    (bool) $cuenta->organizacion_aprobada
+                ) {
+                    return 'ya_aprobada';
+                }
+
+                /*
+                 * Aprobar únicamente después
+                 * de comprobar la relación.
+                 */
+                $cuenta->organizacion_aprobada = true;
+
+                $cuenta->save();
+
+                return 'aprobada';
+            },
+            3
+        );
+
+        if ($resultado === 'sin_nombre') {
+            return back()->with(
+                'error',
+                'No se puede aprobar esta organización '
+                . 'porque no tiene un nombre registrado. '
+                . 'Completa sus datos antes de aprobarla.'
+            );
+        }
+
+        if ($resultado === 'nombre_largo') {
+            return back()->with(
+                'error',
+                'No se puede aprobar esta organización '
+                . 'porque su nombre supera los 150 caracteres.'
+            );
+        }
+
+        if ($resultado === 'ya_aprobada') {
+            return back()->with(
+                'success',
+                'Esta organización ya estaba aprobada.'
+            );
+        }
 
         return back()->with(
             'success',
@@ -237,22 +721,63 @@ class AdminController extends Controller
         );
     }
 
-    public function destroyOrganization(User $user): RedirectResponse
-    {
+    /*
+    |--------------------------------------------------------------------------
+    | 6. ELIMINAR ORGANIZACIÓN
+    |--------------------------------------------------------------------------
+    |
+    | Solo permite eliminar cuentas de
+    | organización sin registro relacionado.
+    |
+    | Se mantiene la restricción original
+    | para evitar pérdidas de información.
+    |
+    */
+
+    public function destroyOrganization(
+        User $user
+    ): RedirectResponse {
         $this->authorizeAdmin();
 
-        abort_unless($user->role === 'organizacion', 404);
+        $resultado = DB::transaction(
+            function () use ($user) {
 
-        if (
-            $user->organizacion()->exists()
-        ) {
+                $cuenta = User::query()
+                    ->lockForUpdate()
+                    ->findOrFail(
+                        $user->getKey()
+                    );
+
+                abort_unless(
+                    $cuenta->esOrganizacion(),
+                    404
+                );
+
+                /*
+                 * Proteger información
+                 * relacionada.
+                 */
+                if (
+                    $cuenta->organizacion()->exists()
+                ) {
+                    return false;
+                }
+
+                $cuenta->delete();
+
+                return true;
+            },
+            3
+        );
+
+        if (!$resultado) {
             return back()->with(
                 'error',
-                'Esta organización tiene información relacionada. No puede eliminarse directamente.'
+                'Esta organización tiene información '
+                . 'relacionada. No puede eliminarse '
+                . 'directamente.'
             );
         }
-
-        $user->delete();
 
         return back()->with(
             'success',
@@ -260,28 +785,77 @@ class AdminController extends Controller
         );
     }
 
-    public function destroyUser(User $user): RedirectResponse
-    {
+    /*
+    |--------------------------------------------------------------------------
+    | 7. ELIMINAR VOLUNTARIO
+    |--------------------------------------------------------------------------
+    |
+    | No permite eliminar voluntarios
+    | que tengan postulaciones registradas.
+    |
+    */
+
+    public function destroyUser(
+        User $user
+    ): RedirectResponse {
         $this->authorizeAdmin();
 
-        abort_unless($user->role === 'voluntario', 404);
+        $resultado = DB::transaction(
+            function () use ($user) {
 
-        if (
-            Postulacion::where('user_id', $user->getKey())->exists()
-        ) {
+                $cuenta = User::query()
+                    ->lockForUpdate()
+                    ->findOrFail(
+                        $user->getKey()
+                    );
+
+                abort_unless(
+                    $cuenta->esVoluntario(),
+                    404
+                );
+
+                /*
+                 * Mantener la protección
+                 * de postulaciones existentes.
+                 */
+                $tienePostulaciones = Postulacion::query()
+                    ->where(
+                        'user_id',
+                        $cuenta->getKey()
+                    )
+                    ->exists();
+
+                if ($tienePostulaciones) {
+                    return false;
+                }
+
+                $cuenta->delete();
+
+                return true;
+            },
+            3
+        );
+
+        if (!$resultado) {
             return back()->with(
                 'error',
-                'Este voluntario tiene postulaciones registradas. No puede eliminarse directamente.'
+                'Este voluntario tiene postulaciones '
+                . 'registradas. No puede eliminarse '
+                . 'directamente.'
             );
         }
-
-        $user->delete();
 
         return back()->with(
             'success',
             'Voluntario eliminado correctamente.'
         );
     }
+
+    /*
+    |--------------------------------------------------------------------------
+    | 8. CREAR CATEGORÍA
+    |--------------------------------------------------------------------------
+    */
 
     public function storeCategoria(
         Request $request
@@ -293,18 +867,28 @@ class AdminController extends Controller
                 'required',
                 'string',
                 'max:100',
-                'unique:categorias,nombre'
+                Rule::unique(
+                    'categorias',
+                    'nombre'
+                ),
             ],
+
             'descripcion' => [
                 'nullable',
                 'string',
-                'max:500'
+                'max:500',
             ],
         ]);
 
         $categoria = new Categoria();
-        $categoria->nombre = $datos['nombre'];
-        $categoria->descripcion = $datos['descripcion'] ?? null;
+
+        $categoria->nombre = trim(
+            $datos['nombre']
+        );
+
+        $categoria->descripcion =
+            $datos['descripcion'] ?? null;
+
         $categoria->save();
 
         return back()->with(
@@ -312,6 +896,12 @@ class AdminController extends Controller
             'Categoría creada correctamente.'
         );
     }
+
+    /*
+    |--------------------------------------------------------------------------
+    | 9. ACTUALIZAR CATEGORÍA
+    |--------------------------------------------------------------------------
+    */
 
     public function updateCategoria(
         Request $request,
@@ -324,21 +914,29 @@ class AdminController extends Controller
                 'required',
                 'string',
                 'max:100',
-                Rule::unique('categorias', 'nombre')
-                    ->ignore(
-                        $categoria->getKey(),
-                        $categoria->getKeyName()
-                    )
+                Rule::unique(
+                    'categorias',
+                    'nombre'
+                )->ignore(
+                    $categoria->getKey(),
+                    $categoria->getKeyName()
+                ),
             ],
+
             'descripcion' => [
                 'nullable',
                 'string',
-                'max:500'
+                'max:500',
             ],
         ]);
 
-        $categoria->nombre = $datos['nombre'];
-        $categoria->descripcion = $datos['descripcion'] ?? null;
+        $categoria->nombre = trim(
+            $datos['nombre']
+        );
+
+        $categoria->descripcion =
+            $datos['descripcion'] ?? null;
+
         $categoria->save();
 
         return back()->with(
@@ -347,20 +945,33 @@ class AdminController extends Controller
         );
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    | 10. ELIMINAR CATEGORÍA
+    |--------------------------------------------------------------------------
+    |
+    | Se evita eliminar categorías
+    | utilizadas por oportunidades.
+    |
+    */
+
     public function destroyCategoria(
         Categoria $categoria
     ): RedirectResponse {
         $this->authorizeAdmin();
 
-        $tieneOportunidades = Oportunidad::where(
-            'id_categoria',
-            $categoria->getKey()
-        )->exists();
+        $tieneOportunidades = Oportunidad::query()
+            ->where(
+                'id_categoria',
+                $categoria->getKey()
+            )
+            ->exists();
 
         if ($tieneOportunidades) {
             return back()->with(
                 'error',
-                'No puedes eliminar una categoría utilizada por oportunidades.'
+                'No puedes eliminar una categoría '
+                . 'utilizada por oportunidades.'
             );
         }
 
@@ -372,6 +983,19 @@ class AdminController extends Controller
         );
     }
 
+    /*
+    |--------------------------------------------------------------------------
+    | 11. SUPERVISAR OPORTUNIDADES
+    |--------------------------------------------------------------------------
+    |
+    | El administrador puede cambiar
+    | el estado de las convocatorias.
+    |
+    | No se eliminan postulaciones,
+    | asistencias ni certificados.
+    |
+    */
+
     public function cambiarEstadoOportunidad(
         Request $request,
         Oportunidad $oportunidad
@@ -381,12 +1005,40 @@ class AdminController extends Controller
         $datos = $request->validate([
             'estado' => [
                 'required',
-                Rule::in(['disponible', 'cerrada'])
+                Rule::in([
+                    'disponible',
+                    'cerrada',
+                ]),
             ],
         ]);
 
-        $oportunidad->estado = $datos['estado'];
-        $oportunidad->save();
+        /*
+         * Guardar cambios de manera segura.
+         */
+        DB::transaction(
+            function () use (
+                $oportunidad,
+                $datos
+            ) {
+                $registro = Oportunidad::query()
+                    ->lockForUpdate()
+                    ->findOrFail(
+                        $oportunidad->getKey()
+                    );
+
+                if (
+                    $registro->estado
+                    === $datos['estado']
+                ) {
+                    return;
+                }
+
+                $registro->estado = $datos['estado'];
+
+                $registro->save();
+            },
+            3
+        );
 
         return back()->with(
             'success',
