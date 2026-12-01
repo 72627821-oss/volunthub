@@ -281,10 +281,10 @@ class OportunidadController extends Controller
             ],
 
             'imagen' => [
-                'nullable',
+                'required',
                 'image',
                 'mimes:jpg,jpeg,png,webp',
-                'max:2048',
+                'max:10240',
             ],
         ], [
             'titulo.required' =>
@@ -320,6 +320,8 @@ class OportunidadController extends Controller
             'descripcion.required' =>
                 'Debes agregar una descripción.',
 
+            'imagen.required' => 'Selecciona una fotografia.',
+            'imagen.uploaded' => 'No se pudo subir la fotografia. Intenta nuevamente.',
             'imagen.image' =>
                 'El archivo debe ser una imagen válida.',
 
@@ -327,7 +329,7 @@ class OportunidadController extends Controller
                 'Solo se permiten imágenes JPG, PNG y WEBP.',
 
             'imagen.max' =>
-                'La imagen no debe superar los 2 MB.',
+                'La imagen no debe superar los 10 MB.',
         ]);
 
         /*
@@ -386,7 +388,7 @@ class OportunidadController extends Controller
                     'public'
                 );
 
-            if (!$imagen) {
+            if (!$imagen || !Storage::disk('public')->exists($imagen)) {
                 throw ValidationException::withMessages([
                     'imagen' =>
                         'No fue posible guardar la imagen. Intenta nuevamente.',

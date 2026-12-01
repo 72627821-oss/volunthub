@@ -250,10 +250,10 @@
                            id="imagen"
                            name="imagen"
                            class="form-control"
-                           accept="image/jpeg,image/png,image/webp">
+                           accept="image/jpeg,image/png,image/webp" required>
 
                     <small class="text-muted">
-                        JPG, PNG o WEBP. Máximo 2 MB.
+                        JPG, PNG o WEBP. Máximo 10 MB.
                     </small>
                 </div>
 

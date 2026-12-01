@@ -64,6 +64,8 @@ RUN mkdir -p \
         's!DocumentRoot[[:space:]]+/var/www/html!DocumentRoot /var/www/html/public!g' \
         /etc/apache2/sites-available/000-default.conf
 
+RUN printf 'upload_max_filesize=12M\npost_max_size=16M\n' > /usr/local/etc/php/conf.d/99-volunthub-uploads.ini
+
 COPY railway-start.sh /usr/local/bin/volunthub-start
 
 RUN chmod +x /usr/local/bin/volunthub-start
