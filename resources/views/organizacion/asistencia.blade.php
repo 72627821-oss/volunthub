@@ -52,6 +52,7 @@
         }
     </style>
     <link rel="stylesheet" href="{{ asset('css/volunthub-global.css') }}?v=1">
+<link rel="stylesheet" href="{{ asset('css/vh-confirm-global.css') }}?v=1">
 </head>
 
 <body class="vh-app">
@@ -280,7 +281,7 @@
                                                 @csrf
 
                                                 <button class="btn btn-primary btn-sm"
-                                                        onclick="return confirm('¿Confirmas que la asistencia y las horas son correctas?')">
+                                                        data-vh-confirm="&#191;Confirmas que la asistencia y las horas son correctas?">
                                                     Emitir certificado
                                                 </button>
                                             </form>
@@ -310,5 +311,6 @@
         </main>
     </div>
 </div>
+<script defer src="{{ asset('js/vh-confirm-global.js') }}?v=1"></script>
 </body>
 </html>

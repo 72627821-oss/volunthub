@@ -631,6 +631,7 @@
 }
 /* FIN-VOLUNTHUB-PANELES-RESPONSIVE-2026 */
 </style>
+<link rel="stylesheet" href="{{ asset('css/vh-confirm-global.css') }}?v=1">
 </head>
 
 <body>
@@ -981,7 +982,7 @@
 
                                             <form method="POST"
                                                   action="{{ route('admin.usuarios.destroy', $usuario->getKey()) }}"
-                                                  onsubmit="return confirm('¿Seguro que deseas eliminar este voluntario? Esta acción no se puede deshacer.')">
+                                                  data-vh-confirm="&#191;Seguro que deseas eliminar este voluntario? Esta acci&#243;n no se puede deshacer.">
                                                 @csrf
                                                 @method('DELETE')
 
@@ -1114,7 +1115,7 @@
 
                                             <form method="POST"
                                                   action="{{ route('admin.organizaciones.destroy', $organizacion->getKey()) }}"
-                                                  onsubmit="return confirm('¿Seguro que deseas eliminar esta organización? Esta acción no se puede deshacer.')">
+                                                  data-vh-confirm="&#191;Seguro que deseas eliminar esta organizaci&#243;n? Esta acci&#243;n no se puede deshacer.">
                                                 @csrf
                                                 @method('DELETE')
 
@@ -1370,7 +1371,7 @@
 
                                         <form method="POST"
                                               action="{{ route('admin.categorias.destroy', $categoria->getKey()) }}"
-                                              onsubmit="return confirm('¿Seguro que deseas eliminar esta categoría? Esta acción no se puede deshacer.')">
+                                              data-vh-confirm="&#191;Seguro que deseas eliminar esta categor&#237;a? Esta acci&#243;n no se puede deshacer.">
                                             @csrf
                                             @method('DELETE')
 
@@ -1620,5 +1621,6 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
+<script defer src="{{ asset('js/vh-confirm-global.js') }}?v=1"></script>
 </body>
 </html>

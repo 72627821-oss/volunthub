@@ -14,6 +14,7 @@
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
         <link rel="stylesheet" href="{{ asset('css/volunthub-global.css') }}?v=1">
+<link rel="stylesheet" href="{{ asset('css/vh-confirm-global.css') }}?v=1">
 </head>
     <body class="vh-app font-sans text-gray-900 antialiased">
         <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100">
@@ -27,5 +28,6 @@
                 {{ $slot }}
             </div>
         </div>
+<script defer src="{{ asset('js/vh-confirm-global.js') }}?v=1"></script>
 </body>
 </html>

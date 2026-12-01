@@ -6,6 +6,7 @@
     <title>Solicitud en revisión | VoluntHub</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/volunthub-global.css') }}?v=1">
+<link rel="stylesheet" href="{{ asset('css/vh-confirm-global.css') }}?v=1">
 </head>
 <body class="vh-app bg-light">
     <main class="container min-vh-100 d-flex align-items-center justify-content-center py-5">
@@ -22,5 +23,6 @@
             </div>
         </section>
     </main>
+<script defer src="{{ asset('js/vh-confirm-global.js') }}?v=1"></script>
 </body>
 </html>

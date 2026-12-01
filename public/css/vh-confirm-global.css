@@ -1,0 +1,139 @@
+/* VOLUNTHUB - CONFIRMACIONES GLOBALES */
+
+.vhc-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(9, 28, 23, .65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    backdrop-filter: blur(4px);
+}
+
+.vhc-overlay.vhc-open {
+    display: flex;
+}
+
+.vhc-dialog {
+    width: min(100%, 440px);
+    background: #fff;
+    color: #1b2924;
+    border-radius: 22px;
+    box-shadow: 0 25px 75px rgba(0,0,0,.25);
+    padding: 30px;
+    font-family: inherit;
+    animation: vhc-enter .2s ease-out;
+}
+
+@keyframes vhc-enter {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.vhc-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 18px;
+    background: #fff0ef;
+    color: #c62828;
+    font-size: 28px;
+    margin-bottom: 18px;
+}
+
+.vhc-dialog[data-type="normal"] .vhc-icon {
+    background: #eff8e7;
+    color: #508821;
+}
+
+.vhc-title {
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.3;
+    margin: 0 0 12px;
+}
+
+.vhc-description {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #65746b;
+    margin: 0 0 24px;
+    overflow-wrap: anywhere;
+}
+
+.vhc-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.vhc-button {
+    flex: 1;
+    min-height: 46px;
+    border-radius: 12px;
+    border: 0;
+    padding: 12px 16px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.vhc-cancel {
+    background: #f0f4f0;
+    color: #25382e;
+}
+
+.vhc-cancel:hover {
+    background: #e2eae2;
+}
+
+.vhc-accept {
+    background: #c62828;
+    color: #fff;
+}
+
+.vhc-dialog[data-type="normal"] .vhc-accept {
+    background: #82bc35;
+    color: #18270b;
+}
+
+.vhc-button:focus-visible {
+    outline: 3px solid #83c8a2;
+    outline-offset: 3px;
+}
+
+@media(max-width:575.98px) {
+    .vhc-dialog {
+        padding: 23px 19px;
+        border-radius: 18px;
+    }
+
+    .vhc-title {
+        font-size: 19px;
+    }
+
+    .vhc-actions {
+        flex-direction: column-reverse;
+    }
+
+    .vhc-button {
+        width: 100%;
+        flex: none;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .vhc-dialog {
+        animation: none;
+    }
+}

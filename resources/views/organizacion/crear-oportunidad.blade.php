@@ -44,6 +44,7 @@
         }
     </style>
     <link rel="stylesheet" href="{{ asset('css/volunthub-global.css') }}?v=1">
+<link rel="stylesheet" href="{{ asset('css/vh-confirm-global.css') }}?v=1">
 </head>
 
 <body class="vh-app">
@@ -301,5 +302,6 @@ function buscarUbicacion() {
 }
 </script>
 
+<script defer src="{{ asset('js/vh-confirm-global.js') }}?v=1"></script>
 </body>
 </html>

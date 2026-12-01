@@ -58,6 +58,7 @@
         }
     </style>
     <link rel="stylesheet" href="{{ asset('css/volunthub-global.css') }}?v=1">
+<link rel="stylesheet" href="{{ asset('css/vh-confirm-global.css') }}?v=1">
 </head>
 
 <body class="vh-app">
@@ -333,7 +334,7 @@
 
                         <form method="POST"
                               action="{{ route('admin.organizaciones.aprobar', $user->getKey()) }}"
-                              onsubmit="return confirm('¿Confirmas la aprobación de esta organización?')">
+                              data-vh-confirm="&#191;Confirmas la aprobaci&#243;n de esta organizaci&#243;n?">
 
                             @csrf
                             @method('PATCH')
@@ -504,5 +505,6 @@
     VoluntHub — Administración de usuarios y organizaciones
 </footer>
 
+<script defer src="{{ asset('js/vh-confirm-global.js') }}?v=1"></script>
 </body>
 </html>

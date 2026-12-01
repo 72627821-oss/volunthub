@@ -614,6 +614,7 @@
 }
 /* FIN-VOLUNTHUB-PANELES-RESPONSIVE-2026 */
 </style>
+<link rel="stylesheet" href="{{ asset('css/vh-confirm-global.css') }}?v=1">
 </head>
 
 <body class="vh-app">
@@ -2161,5 +2162,6 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
+<script defer src="{{ asset('js/vh-confirm-global.js') }}?v=1"></script>
 </body>
 </html>
