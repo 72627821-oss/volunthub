@@ -1774,24 +1774,31 @@ document.addEventListener('DOMContentLoaded', function () {
     |
     */
 
-    const meses = @json(
-        collect($meses)->pluck('nombre')->values()
-    );
+    @php
+    $vhMesesNombres = collect($meses)
+        ->pluck('nombre')->values()->all();
 
-    const postulacionesMensuales = @json(
-        collect($meses)->pluck('postulaciones')->values()
-    );
+    $vhPostulacionesMensuales = collect($meses)
+        ->pluck('postulaciones')->values()->all();
 
-    const oportunidadesMensuales = @json(
-        collect($meses)->pluck('oportunidades')->values()
-    );
+    $vhOportunidadesMensuales = collect($meses)
+        ->pluck('oportunidades')->values()->all();
 
-    const estados = @json([
+    $vhEstados = [
         (int) ($estadisticas['pendientes'] ?? 0),
         (int) ($estadisticas['aceptadas'] ?? 0),
         (int) ($estadisticas['rechazadas'] ?? 0),
         (int) $otrosEstados
-    ]);
+    ];
+@endphp
+
+    const meses = @json($vhMesesNombres);
+
+    const postulacionesMensuales = @json($vhPostulacionesMensuales);
+
+    const oportunidadesMensuales = @json($vhOportunidadesMensuales);
+
+    const estados = @json($vhEstados);
 
     /*
     |--------------------------------------------------------------------------
