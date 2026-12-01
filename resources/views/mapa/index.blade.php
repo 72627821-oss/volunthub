@@ -1155,7 +1155,7 @@
                     $imagen = $oportunidad->imagen
                         ? \Illuminate\Support\Facades\Storage::disk('public')
                             ->url($oportunidad->imagen)
-                        : asset('img/bosques.jpeg');
+                        : asset('img/sin-imagen.svg');
 
                     $detalleUrl = route(
                         'oportunidades.show',
@@ -1176,7 +1176,7 @@
                                 alt="{{ $oportunidad->titulo }}"
                                 loading="lazy"
                                 decoding="async"
-                                onerror="this.onerror=null;this.src='{{ asset('img/bosques.jpeg') }}'">
+                                onerror="this.onerror=null;this.src='{{ asset('img/sin-imagen.svg') }}'">
 
                         </div>
 

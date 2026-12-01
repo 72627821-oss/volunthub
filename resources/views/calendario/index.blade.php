@@ -1438,7 +1438,7 @@
                     $imagenActividad = $actividad->imagen
                         ? \Illuminate\Support\Facades\Storage::disk('public')
                             ->url($actividad->imagen)
-                        : asset('img/bosques.jpeg');
+                        : asset('img/sin-imagen.svg');
 
                     $fechaId = $fechaActividad->format('Y-m-d');
                 @endphp
@@ -1457,7 +1457,7 @@
                                 alt="{{ $actividad->titulo }}"
                                 loading="lazy"
                                 decoding="async"
-                                onerror="this.onerror=null;this.src='{{ asset('img/bosques.jpeg') }}'">
+                                onerror="this.onerror=null;this.src='{{ asset('img/sin-imagen.svg') }}'">
 
                         </div>
 

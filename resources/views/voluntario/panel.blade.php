@@ -1527,14 +1527,14 @@
                             @php
                                 $imagenFavorito = $favorito->imagen
                                     ? \Illuminate\Support\Facades\Storage::disk('public')->url($favorito->imagen)
-                                    : asset('img/bosques.jpeg');
+                                    : asset('img/sin-imagen.svg');
                             @endphp
 
                             <img src="{{ $imagenFavorito }}"
                                  alt="{{ $favorito->titulo }}"
                                  class="vh-favorite-image"
                                  loading="lazy"
-                                 onerror="this.onerror=null;this.src='{{ asset('img/bosques.jpeg') }}'">
+                                 onerror="this.onerror=null;this.src='{{ asset('img/sin-imagen.svg') }}'">
 
                             <div class="vh-favorite-body">
 

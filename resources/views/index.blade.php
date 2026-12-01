@@ -775,12 +775,12 @@
                                 <div class="position-relative">
 
                                     <img
-                                        src="{{ $item->imagen ? \Illuminate\Support\Facades\Storage::disk('public')->url($item->imagen) : asset('img/bosques.jpeg') }}"
+                                        src="{{ $item->imagen ? \Illuminate\Support\Facades\Storage::disk('public')->url($item->imagen) : asset('img/sin-imagen.svg') }}"
                                         alt="{{ $item->titulo }}"
                                         class="card-img-header"
                                         loading="lazy"
                                         decoding="async"
-                                        onerror="this.onerror=null;this.src='{{ asset('img/bosques.jpeg') }}'">
+                                        onerror="this.onerror=null;this.src='{{ asset('img/sin-imagen.svg') }}'">
 
                                     <div class="position-absolute top-0 start-0 end-0 p-3 d-flex justify-content-between align-items-center">
 

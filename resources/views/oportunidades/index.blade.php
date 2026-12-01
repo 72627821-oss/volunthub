@@ -962,7 +962,7 @@
 
                 $imagen = $item->imagen
                     ? \Illuminate\Support\Facades\Storage::disk('public')->url($item->imagen)
-                    : asset('img/bosques.jpeg');
+                    : asset('img/sin-imagen.svg');
 
                 $fechaPasada = $item->fecha
                     && \Carbon\Carbon::parse($item->fecha)
@@ -987,7 +987,7 @@
                             alt="Imagen de {{ $item->titulo }}"
                             class="vh-card-image"
                             loading="lazy"
-                            onerror="this.onerror=null;this.src='{{ asset('img/bosques.jpeg') }}'"
+                            onerror="this.onerror=null;this.src='{{ asset('img/sin-imagen.svg') }}'"
                         >
 
                         <div class="vh-card-top">
