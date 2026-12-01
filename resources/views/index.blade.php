@@ -441,7 +441,107 @@
                 min-height: 260px;
             }
         }
-    </style>
+    
+/* INICIO - RESPONSIVE CORREGIDO */
+
+.header-custom .navbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.header-custom .navbar-brand {
+    display: inline-flex !important;
+    align-items: center;
+    flex-shrink: 0;
+    min-width: 0;
+}
+
+.header-custom .navbar-collapse {
+    min-width: 0;
+}
+
+.header-custom .navbar-toggler {
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+@media (max-width: 991.98px) {
+
+    .header-custom .navbar-collapse {
+        flex-basis: 100%;
+        width: 100%;
+        margin-top: 12px;
+    }
+
+    .header-custom .navbar-nav {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch !important;
+        gap: 5px;
+        padding: 14px;
+        background: white;
+        border: 1px solid #e7eee5;
+        border-radius: 14px;
+        box-shadow: 0 8px 24px rgba(0,0,0,.06);
+    }
+
+    .header-custom .nav-link-custom {
+        display: block;
+        width: 100%;
+        text-align: center;
+        padding: 12px;
+    }
+
+    .header-custom .btn-green-main {
+        display: block;
+        text-align: center;
+        width: 100%;
+    }
+
+    .hero-custom .row > div {
+        min-width: 0;
+    }
+
+    .hero-title-custom {
+        overflow-wrap: break-word;
+    }
+}
+
+@media (max-width: 575.98px) {
+
+    .header-custom .volunthub-logo {
+        width: 36px !important;
+        height: 36px !important;
+    }
+
+    .header-custom .volunthub-brand {
+        font-size: 1.15rem !important;
+    }
+
+    .hero-title-custom {
+        font-size: clamp(1.8rem, 8vw, 2.4rem);
+        line-height: 1.15;
+    }
+
+    .hero-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .hero-buttons a {
+        max-width: 100%;
+    }
+
+    .card-gradient-hero {
+        max-width: 100%;
+    }
+}
+
+</style>
 </head>
 
 <body>

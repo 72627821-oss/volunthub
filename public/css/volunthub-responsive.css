@@ -1,0 +1,434 @@
+
+/*
+|--------------------------------------------------------------------------
+| VOLUNTHUB - RESPONSIVE GLOBAL
+| Compatible con Laravel, Bootstrap y los paneles existentes.
+|--------------------------------------------------------------------------
+*/
+
+:root {
+    --vh-mobile-green: #8cc63f;
+}
+
+html {
+    max-width: 100%;
+}
+
+body {
+    max-width: 100%;
+    margin: 0;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+img,
+video,
+canvas,
+svg {
+    max-width: 100%;
+}
+
+img,
+video {
+    height: auto;
+}
+
+iframe {
+    max-width: 100%;
+}
+
+input,
+select,
+textarea {
+    max-width: 100%;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+    touch-action: manipulation;
+}
+
+pre,
+code {
+    overflow-wrap: anywhere;
+}
+
+main,
+section,
+article,
+.main-content,
+.content,
+.dashboard-content {
+    min-width: 0;
+}
+
+/* Evitar que textos largos rompan las tarjetas */
+.card,
+.stat-card,
+.content-card,
+.custom-card,
+.detail-card,
+.login-card,
+.modal-content {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Tablas grandes: scroll sin romper el diseño */
+.table-responsive,
+.vh-table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.vh-table-scroll > table {
+    width: 100%;
+    min-width: 600px;
+}
+
+/* Mapas y gráficos */
+#map,
+#mapa,
+.map-container,
+.map-wrapper,
+.leaflet-container,
+.gm-style,
+.chart-container {
+    max-width: 100%;
+}
+
+.map-container,
+.map-wrapper,
+.chart-container {
+    overflow: hidden;
+}
+
+/* Formularios */
+.form-control,
+.form-select,
+input,
+textarea,
+select {
+    min-width: 0;
+}
+
+/* Menú móvil creado por el script global */
+.vh-responsive-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: #ffffff;
+    color: #193d2c;
+    border: 1px solid #dfe8dc;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 23px;
+    flex-shrink: 0;
+}
+
+.vh-sidebar-toggle {
+    position: fixed;
+    z-index: 1051;
+    top: 12px;
+    left: 12px;
+    display: none;
+    background: #ffffff;
+    color: #193d2c;
+    border: 1px solid #dfe8dc;
+    padding: 10px 14px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.12);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.vh-sidebar-backdrop {
+    display: none;
+}
+
+/* TABLETS */
+@media (max-width: 991.98px) {
+
+    .container,
+    .container-fluid,
+    .full-width-container {
+        width: 100%;
+        max-width: 100%;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    /* Paneles administrativos y de usuarios */
+    .dashboard-layout,
+    .report-layout,
+    .vh-layout,
+    .layout:has(> .sidebar) {
+        display: block !important;
+        width: 100%;
+        min-height: 100vh;
+    }
+
+    .main-content,
+    .dashboard-content,
+    .report-content {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        padding: 76px 20px 24px !important;
+    }
+
+    /* Menús laterales: se convierten en cajones móviles */
+    .sidebar,
+    .vh-sidebar {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        bottom: 0 !important;
+        width: min(290px, 84vw) !important;
+        height: 100dvh !important;
+        max-height: 100dvh !important;
+        z-index: 1052 !important;
+        overflow-y: auto !important;
+        transform: translateX(-105%);
+        transition: transform .25s ease;
+        visibility: hidden;
+        box-shadow: 10px 0 40px rgba(0,0,0,.12);
+    }
+
+    .sidebar.vh-sidebar-open,
+    .vh-sidebar.vh-sidebar-open {
+        transform: translateX(0) !important;
+        visibility: visible !important;
+    }
+
+    .vh-sidebar-toggle {
+        display: block;
+    }
+
+    .vh-sidebar-backdrop.vh-show {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 1051;
+        background: rgba(0,0,0,.48);
+    }
+
+    /* Menús superiores sin collapse de Bootstrap */
+    .vh-responsive-toggle {
+        display: inline-flex;
+    }
+
+    .vh-auto-mobile-nav {
+        display: none !important;
+        position: absolute;
+        top: calc(100% + 4px);
+        left: 0;
+        right: 0;
+        width: 100%;
+        z-index: 1050;
+        padding: 15px;
+        background: white;
+        border: 1px solid #e4ece2;
+        border-radius: 14px;
+        box-shadow: 0 12px 28px rgba(0,0,0,.12);
+    }
+
+    .vh-auto-mobile-nav.vh-menu-open {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 8px !important;
+    }
+
+    .vh-auto-mobile-nav .nav-link,
+    .vh-auto-mobile-nav .btn {
+        display: block;
+        width: 100%;
+        margin: 0 !important;
+        text-align: center;
+    }
+
+    /* Formularios, tarjetas y estadísticas */
+    .login-card,
+    .auth-card,
+    .form-card,
+    .welcome,
+    .hero {
+        max-width: 100%;
+    }
+
+    .stats-grid,
+    .dashboard-grid,
+    .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    /* Mapas */
+    .map-container,
+    .map-wrapper,
+    #map,
+    #mapa {
+        max-width: 100%;
+    }
+
+    /* Calendarios */
+    .fc,
+    .calendar-container {
+        max-width: 100%;
+    }
+
+    .fc .fc-toolbar {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .fc .fc-toolbar-title {
+        font-size: 1.15rem;
+    }
+}
+
+/* CELULARES */
+@media (max-width: 575.98px) {
+
+    body {
+        font-size: 14px;
+    }
+
+    .container,
+    .container-fluid,
+    .full-width-container {
+        padding-left: 15px !important;
+        padding-right: 15px !important;
+    }
+
+    .main-content,
+    .dashboard-content,
+    .report-content {
+        padding: 76px 15px 20px !important;
+    }
+
+    h1,
+    .display-1,
+    .display-2,
+    .display-3,
+    .display-4 {
+        font-size: clamp(1.65rem, 7vw, 2.15rem) !important;
+        line-height: 1.2;
+    }
+
+    h2 {
+        font-size: clamp(1.3rem, 5vw, 1.7rem);
+    }
+
+    h3 {
+        font-size: clamp(1.15rem, 4.5vw, 1.4rem);
+    }
+
+    .lead {
+        font-size: 1rem !important;
+    }
+
+    .hero,
+    .welcome {
+        padding: 22px 16px !important;
+        border-radius: 16px !important;
+    }
+
+    .card,
+    .login-card,
+    .auth-card,
+    .content-card,
+    .custom-card,
+    .stat-card {
+        max-width: 100%;
+    }
+
+    .card-body,
+    .login-card,
+    .auth-card {
+        padding: 18px !important;
+    }
+
+    /* Las estadísticas se apilan */
+    .stats-grid,
+    .dashboard-grid,
+    .cards-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    /* Formularios */
+    input,
+    select,
+    textarea,
+    .form-control,
+    .form-select {
+        width: 100%;
+        max-width: 100%;
+        font-size: 16px;
+    }
+
+    .btn {
+        white-space: normal;
+    }
+
+    /* Tablas */
+    .vh-table-scroll > table {
+        min-width: 620px;
+    }
+
+    /* Modales */
+    .modal-dialog {
+        margin: 12px;
+        max-width: calc(100% - 24px);
+    }
+
+    .modal-body {
+        max-height: 70dvh;
+        overflow-y: auto;
+    }
+
+    /* Mapas */
+    #map,
+    #mapa,
+    .map-container,
+    .map-wrapper {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    /* Calendarios */
+    .fc .fc-toolbar {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .fc .fc-button {
+        font-size: 12px;
+        padding: 6px 9px;
+    }
+
+    /* Imágenes y certificados */
+    .certificate,
+    .certificado,
+    .certificate-container {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebar,
+    .vh-sidebar {
+        transition: none !important;
+    }
+}
