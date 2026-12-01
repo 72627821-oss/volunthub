@@ -543,7 +543,77 @@
                 scroll-behavior: auto !important;
             }
         }
-    </style>
+    
+/* VOLUNTHUB-PANELES-RESPONSIVE-2026 */
+.vh-layout,
+.vh-main,
+.vh-main > *,
+.vh-card,
+.vh-chart,
+.vh-stat,
+.vh-favorite {
+    min-width: 0;
+}
+
+.vh-main .table-responsive {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.vh-main .table {
+    min-width: 620px;
+}
+
+.vh-chart canvas {
+    max-width: 100%;
+}
+
+.vh-favorite img {
+    max-width: 100%;
+    object-fit: cover;
+}
+
+@media(max-width:991.98px) {
+    .vh-layout {
+        grid-template-columns: minmax(0,1fr);
+    }
+
+    .vh-main {
+        width: 100%;
+        min-width: 0;
+        margin-left: 0;
+    }
+}
+
+@media(max-width:575.98px) {
+    .vh-main {
+        padding: 16px 12px;
+    }
+
+    .vh-card,
+    .vh-stat,
+    .vh-chart,
+    .vh-favorite {
+        max-width: 100%;
+    }
+
+    .vh-calendar {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    .vh-main .btn {
+        white-space: normal;
+    }
+
+    .vh-favorite-image {
+        max-width: 100%;
+    }
+}
+/* FIN-VOLUNTHUB-PANELES-RESPONSIVE-2026 */
+</style>
 </head>
 
 <body class="vh-app">
